@@ -66,6 +66,11 @@
     }
   }
 
+  /* Stops the page scrolling behind the open menu. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   body {
     @apply bg-royal font-sans text-lg text-ink;
     line-height: 1.5;
@@ -321,6 +326,12 @@
 @media (prefers-reduced-motion: no-preference) {
   .hero-plane {
     animation: hero-plane 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--delay) both;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
   }
 }
 
