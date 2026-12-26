@@ -1,46 +1,54 @@
 # Agent Instructions
 
-Read this file, `SPEC.md`, and `README.md` before any planning or coding. The repository structure is scaffolded and the project is in active development.
+Read this file, `SPEC.md` and `README.md` before planning or coding.
 
-## Primary Directives
+The site is being redesigned on the `redesign` branch. While that is in progress, `REDESIGN_PROMPT.md` is the brief and `docs/design-reference.html` is the visual reference. If anything conflicts, follow this order:
 
-- **Read `SPEC.md` first.** Scope is strictly focused on a production-ready, fully responsive single-page static portfolio. Ensure all code is compatible with static export (`output: 'export'`).
-- **Package manager is `pnpm`.** Do not use `npm`, `yarn`, or `bun`. Use `pnpm install` and `pnpm <script>`.
-- **Verify before assuming structure.** The project layout (`src/app/`, `src/components/`, `src/config/`) is present. If a file conflicts with these instructions, trust the executable source and update this file.
+1. `REDESIGN_PROMPT.md`
+2. `docs/design-reference.html`
+3. The existing code
 
-## Planned Repository Layout
+Work through the phases in the brief in order, and wait for approval between them.
 
-/src/app Next.js App Router pages, layout, and global styles
-/src/components UI components (sections/, ui/, layout/)
-/src/config Static site data, navigation, and text copy
-/src/lib Shared utility functions (e.g., cn helper)
-/src/types TypeScript interface and type definitions
-/src-reference Original design draft (raw React app, excluded from builds)
+## Ground Rules
 
-Run scripts directly via `pnpm dev`, `pnpm build`, or `pnpm lint`. Verify scripts in `package.json` before execution.
+- Work on `redesign`. Never commit to `master`. Don't push or merge unless asked.
+- Use `pnpm` only. Don't use `npm`, `yarn` or `bun`.
+- Ask before adding a dependency.
+- Never print or commit `.env.local`.
+- **This repo is public and some projects are client work.** Never put client names, logos, real screenshots or real data in code, comments, commits, alt text or file names. Use the generic project names in `SPEC.md`.
+- Don't invent facts, numbers, testimonials or links.
 
-## Frontend & Styling Standards
+## Code Standards
 
-- **TypeScript Only:** Strict mode enabled. No `any` or `@ts-ignore`.
-- **Next.js & Server Components:** Use Next.js App Router with React Server Components by default. Only add `'use client'` when state, event handlers, or browser APIs are strictly required.
-- **Animations:** Use `motion` (Framer Motion) for scroll-triggered and interactive animations across all sections.
-- **Tailwind CSS:** Use utility-first Tailwind CSS with `clsx` and `tailwind-merge` (`cn` helper). Avoid writing custom CSS files outside of `globals.css`. Implement the Liquid Glass Blue theme using `backdrop-blur`, semi-transparent borders, and blue accent glow effects.
-- **Data & UI Separation:** Keep text content, links, and card data inside configuration files in `src/config/` so copy can be updated without touching UI component logic.
+- **TypeScript:** strict mode. No `any`, no `@ts-ignore`.
+- **Next.js 16, App Router:** use Server Components by default. In the new design only the animation player, contact form and mobile menu need `'use client'`.
+- **Rendering:** pages are statically rendered at build time. There is no static export (`output: 'export'`), because a CMS that needs a server may be added later. Don't install a CMS or database now.
+- **Styling:** Tailwind CSS 4 utilities with the `cn` helper. Use theme tokens by name, not raw hex. Keep custom CSS in `globals.css`.
+- **Animation:** plain CSS keyframes. Animate only `transform`, `opacity` and SVG `stroke-dashoffset`. Don't use `motion` in new code; it goes once the old components are gone.
+- **Content:** kept as plain data, apart from components. Components never import content files; the page calls the functions in `src/lib/content.ts` and passes data down as props.
 
-## Static Export & Deployment Standards
+The colours, type, layout and "don't use" list are in `SPEC.md`.
 
-- Always maintain compatibility with Next.js static HTML export (`output: 'export'` in `next.config.ts`).
-- Do NOT use dynamic server features like `headers()`, `cookies()`, or server-side API routes without static fallback strategies.
-- Use static-compatible strategies for the contact section (Web3form with mailto fallback).
-- The `src-reference/` directory is excluded from TypeScript compilation via `tsconfig.json`. Do not import from it.
+## Current State
 
-## Execution Workflow
+Phase 1 (setup) is done. The code in `src/` is still the old design, so these parts of the standards above don't exist yet:
 
-1. Read `SPEC.md`, `README.md`, and this file.
-2. State a brief plan before writing large code blocks.
-3. Keep page files lean by delegating layout blocks to `src/components/sections/`.
-4. Verify by running `pnpm lint` and `pnpm build` to confirm static export builds without errors.
+- Colour and font tokens, `src/content/` and `src/lib/content.ts` (Phase 2)
+- The new sections and `src/components/scenes/` (Phases 3 and 4)
+
+Don't extend the old components. `eslint.config.mjs` has temporary exceptions for four of them; remove those when the files are replaced.
+
+## Checks
+
+After each phase:
+
+1. Run `pnpm lint` and `pnpm build`. The build output should list `/` as static.
+2. Look at the page in a browser at 390px and 1440px.
+3. Make small commits with clear messages.
+
+Don't submit the contact form to the live service without asking.
 
 ## Trust
 
-If this file conflicts with the actual repo config, scripts, or lockfiles, trust the executable source and update this file.
+If this file conflicts with the actual config, scripts or lockfile, trust those and update this file.

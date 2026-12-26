@@ -1,94 +1,115 @@
-# SPEC.md — Personal Portfolio Static Website
+# Portfolio Specification
 
-## Executive Overview
+A single-page portfolio for a software engineer: projects, experience, certifications and a way to get in touch.
 
-This project requires a high-converting, modern, and lightweight static website to showcase my professional background as a Software Engineer. It serves as a comprehensive digital resume highlighting my technical stack, professional experience, and key academic and personal projects.
+This describes the finished redesign. The full brief, including the build phases, is `REDESIGN_PROMPT.md`. See `AGENTS.md` for what is built so far.
 
-## Key Performance Objectives
+## Tech Stack
 
-- **Build Target:** Pure static HTML/CSS/JS export (`output: 'export'`).
-- **Performance:** Target 95+ score on Google Lighthouse across Performance, Accessibility, Best Practices, and SEO.
-- **Conversion Focus:** Clean, focused page layout guiding visitors from value proposition to project inquiry or resume download.
+- Next.js 16 (App Router) and React 19
+- TypeScript, strict mode
+- Tailwind CSS 4
+- Plain CSS keyframes for animation
+- `lucide-react` for general icons
+- Web3Forms for the contact form
+- Vercel for hosting
 
-## Architecture & Tech Stack
+Pages are statically rendered at build time. The site doesn't use static export, so a CMS can be added later.
 
-- **Framework:** Next.js (App Router, Static Export)
-- **Styling:** Tailwind CSS + `clsx` / `tailwind-merge` (`cn` helper)
-- **Animations:** `motion` (Framer Motion)
-- **Icons:** `lucide-react`
-- **Typography:** Inter + JetBrains Mono via `next/font/google`
-- **Language:** TypeScript (Strict Mode)
-- **Package Manager:** `pnpm`
+## Design
 
----
+Bold, flat and blue. Big wide type, full-width colour blocks, and the folded-arrow logo enlarged behind the hero as four planes in different blues. There is one theme.
 
-## Page Architecture & Layout Breakdown
+### Colours
 
-The static site consists of a single scrollable webpage with seven core sections:
+| Token | Hex | Main use |
+|---|---|---|
+| `royal` | `#1f5596` | Hero, Experience, buttons inside the drawings |
+| `ink` | `#0e1b33` | Dark blocks, footer, text on light |
+| `sky` | `#a6dcfb` | Photo panel, Inventory, Contact, main button |
+| `mist` | `#c9dcf0` | Lifestream block |
+| `paper` | `#f4f8fc` | Light sections, text on dark |
+| `navy` | `#173f73` | Architectural and Splittr text blocks |
+| `azure` | `#3d8fdd` | Drawing backgrounds |
+| `sun` | `#ffd166` | Small accent, focus ring, text selection |
 
-### 1. Home / Hero Section
+Hero logo planes: `#3f82cc`, `#163f73`, `#3f82cc`, `#184680`. Extra colours used in the drawings stay inside the drawings.
 
-- **Navbar:** Linux-themed Liquid Glass top bar (backdrop-blur, sticky) with workspace tabs, theme toggle, command palette launcher, and desktop mode switch.
-- **Headline:** High-impact introductory hook and professional title.
-- **Visuals:** Neofetch-style terminal card with tab switching (neofetch / spec.ts), animated floating blob background with mouse tracking.
-- **CTAs:** Button linking to the Contact section and a formatted resume modal.
+### Type
 
-### 2. About Section (merged into Hero)
+- **Display:** Anybody, weight 800, width 125%, letter-spacing -0.035em, line-height 0.92. Used for the name, section headings and project titles.
+- **Everything else:** Albert Sans.
+- Both load through `next/font/google`, with Anybody's `wdth` axis.
+- Desktop sizes: name 138px, section headings 84px (56px for Certifications and Tech stack), project titles 54 to 72px, body 18 to 22px. Sizes scale with `clamp()`.
 
-- **Content:** Concise overview of academic background (BS in Computer Science with a specialization in Software Engineering), displayed within the hero's neofetch/terminal card.
+### Don't Use
 
-### 3. Experience Section
+- Glass, blur, glows or gradients on the page
+- Rounded cards or rows of identical cards
+- Small labels above headings, `-dash` prefixes or numbered sections
+- Monospace fonts
+- Emoji
 
-- **Content:** Professional timeline with git commit-style layout, tech filter tags, and liquid glass cards emphasizing direct contributions as an individual contributor.
-- **Layout:** Git timeline tree with dot nodes and liquid glass cards showing role, company, period, location, accomplishments, and tech chips.
+## Page Structure
 
-### 4. Tech Stack Section
+1. **Hero** (`royal`): logo, nav, name, role, location, two buttons and the photo on a `sky` panel
+2. **Intro** (`paper`): one large paragraph
+3. **Projects**: eight colour blocks
+4. **Experience** (`royal`): two internships, then the degree
+5. **Certifications and Tech stack** (`paper`): two columns
+6. **Contact** (`sky`): form, email, GitHub and LinkedIn
+7. **Footer** (`ink`): logo and copyright
 
-- **Layout:** Visually organized grid with category filter pills and skill progress bars.
-- **Categories:**
-  - Frontend: TypeScript, React, Next.js, Zustand, Tailwind CSS
-  - Backend & Frameworks: Java, Spring Boot, Vaadin, Node.js/Express
-  - Databases & Tools: PostgreSQL, MongoDB, AWS Cloud, Linux/Docker
+### Projects
 
-### 5. Projects Section
+| # | Title | Layout |
+|---|---|---|
+| 1 | EcoGrade | Full width, `ink` |
+| 2 | Splittr | Left half, `navy` |
+| 3 | Lifestream | Right half, `mist` |
+| 4 | Inventory System | Full width, `sky` |
+| 5 | Leave Management System | Left half, `ink` |
+| 6 | Architectural Website | Right half, `navy` |
+| 7 | Event Booking | Full width, `paper` |
+| 8 | UnderwaterXplorers | Full-width scene, text on top |
 
-- **Layout:** Showcase grid for featured work with metric badges.
-- **Content:** Highlight cards for major builds (e.g., full-scale POS system, Trello-style task management app, Hyprland dotfiles) detailing architecture, stack, and problem solved.
+Inventory System, Leave Management System, Architectural Website and Event Booking are client work. Use only these generic names. All names, prices and numbers in the drawings are made up.
 
-### 6. Certifications Section
+### Project Animations
 
-- **Layout:** Clean card layout with badge icons, skill tags, and credential IDs.
+- Play once when about 45% of the drawing is visible, and hold on the first frame until then.
+- Replay on click, and from a keyboard-focusable "Play again" button.
+- Show the finished frame without JavaScript or with `prefers-reduced-motion`.
+- Animate only `transform`, `opacity` and SVG `stroke-dashoffset`.
+- Hide the drawings from screen readers. The title and text explain the project without them.
+- A project with no animation must still look finished.
 
-### 7. Contact Section
+### Contact
 
-- **Content:** Message form (Web3form), direct email copy button, GitHub and LinkedIn link pills, and a simulated ping terminal card.
+- Name, email and message, all required, with real labels and a hidden honeypot field
+- Sending, sent and failed states. If sending fails, keep what was typed and show the email address.
+- No phone number anywhere on the page
 
-### Interactive Features
+## Content
 
-- **Command Palette:** Ctrl+K quick menu for keyboard navigation between sections.
-- **Desktop Window Mode:** Draggable floating windows mimicking a Linux desktop environment.
-- **Resume Modal:** Formatted resume viewer with copy raw text and print/save PDF.
-- **Light/Dark Mode Toggle:** Persistent theme switching.
+- Content is plain data in `src/content`, with types in `src/types`.
+- `src/lib/content.ts` has the async functions `getSite()`, `getProjects()`, `getExperience()`, `getCertifications()` and `getTechStack()`. Only this file changes if a CMS is added.
+- Each project has a stable `id`. A separate map matches it to its animation.
 
-### Static Export Constraints & Rules
+## Responsive Layout
 
-1. **Contact Form:** Uses Web3form for static-compatible form submissions (placeholder).
-2. **No Server-Side Operations:** Avoid dynamic server APIs, cookies, or header-based request handling.
-3. **Optimized Assets:** Pre-optimize all static images in `/public` or configure Next.js unoptimized static images in `next.config.ts`.
+- Below about 900px everything is one column, and each project shows its text before its drawing.
+- The name fits at 360px wide without breaking inside a word.
+- Text inside the drawings stays readable on a phone.
+- The nav becomes a menu button that works with a keyboard and closes with Escape.
+- No sideways scrolling at 360, 390, 768, 1024, 1440 or 1920px.
 
----
+## Quality Bar
 
-## Design System Guidelines
-
-### Color Palette (Liquid Glass Blue Theme)
-
-- **Primary Dark / Background:** Deep blacks (`#030712`).
-- **Surface / Cards:** Translucent glass with rgba white overlays (`rgba(255, 255, 255, 0.04)`).
-- **Primary Accent / CTA:** Electric blue (`#3b82f6`) with glow effects.
-- **Text:** White (`#f1f5f9`) for headings, muted slate (`#94a3b8`) for body text.
-- **Light Mode:** Soft blue-white (`#f0f5ff`) background with darker blue accents (`#2563eb`).
-
-### Typography
-
-- **Primary Font:** Inter (`next/font/google`), styled for clean readability against dark backgrounds.
-- **Mono Font:** JetBrains Mono for terminal, code, and tech labels.
+- Text contrast of at least 4.5:1, or 3:1 for large text
+- Visible focus on every control, a skip link, and one `h1` with headings in order
+- Touch targets of at least 44px
+- Photo served through `next/image` with `priority` and real dimensions
+- Page title, description, Open Graph image and favicon set
+- Lighthouse on mobile: 95 or higher for Accessibility, Best Practices and SEO, and 90 or higher for Performance
+- No console errors or hydration warnings
