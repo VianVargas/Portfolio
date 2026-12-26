@@ -7,6 +7,9 @@ import type { Site } from "@/types/content";
 
 const PLANE_COLORS = ["#3f82cc", "#163f73", "#3f82cc", "#184680"];
 
+/** Two equal halves on phones. */
+const heroButton = "whitespace-nowrap max-sm:flex-1 max-sm:px-2";
+
 type PlaneStyle = CSSProperties & Record<"--delay", string>;
 
 interface Props {
@@ -47,19 +50,28 @@ export default function Hero({ site }: Props) {
         <br />
         {site.location}
       </p>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <Button href="#contact">
+      {/* Stays above the photo, whose clear top edge overlaps it on phones. */}
+      <div className="relative z-10 mt-8 flex gap-3">
+        <Button href="#contact" className={heroButton}>
           <Mail aria-hidden="true" size={20} strokeWidth={1.7} />
           Get in touch
         </Button>
-        <Button href={site.resume} download variant="ink">
+        <Button
+          href={site.resume}
+          download
+          variant="ink"
+          aria-label="Download résumé"
+          className={heroButton}
+        >
           <Download aria-hidden="true" size={20} strokeWidth={1.7} />
-          Download résumé
+          <span className="wide:hidden">Résumé</span>
+          <span className="max-wide:hidden">Download résumé</span>
         </Button>
       </div>
 
-      {/* The panel is shorter than the photo, so the head breaks out of it. */}
-      <div className="relative mx-auto mt-12 max-w-105 wide:absolute wide:right-gutter wide:bottom-0 wide:mt-0 wide:w-[37.5vw] wide:max-w-135">
+      {/* The panel is shorter than the photo, so the head breaks out of it. The
+          top 12% of the photo's width is empty, so the margin takes that off. */}
+      <div className="relative mx-auto mt-[calc(1.75rem-min(12%,3.15rem))] max-w-105 wide:absolute wide:right-gutter wide:bottom-0 wide:mt-0 wide:w-[37.5vw] wide:max-w-135">
         <div className="absolute inset-x-0 bottom-0 h-[76.4%] bg-sky" />
         <Image
           src="/assets/myprofile.webp"
