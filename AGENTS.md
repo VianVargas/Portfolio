@@ -32,12 +32,15 @@ The colours, type, layout and "don't use" list are in `SPEC.md`.
 
 ## Current State
 
-Phase 1 (setup) is done. The code in `src/` is still the old design, so these parts of the standards above don't exist yet:
+Phases 1 (setup) and 2 (foundation) are done. The page is a shell: nav, a placeholder hero, empty section anchors and the footer. Still to come:
 
-- Colour and font tokens, `src/content/` and `src/lib/content.ts` (Phase 2)
-- The new sections and `src/components/scenes/` (Phases 3 and 4)
+- The sections in `src/components/sections/` (Phase 3)
+- The drawings and their animations in `src/components/scenes/` (Phases 3 and 4)
+- The working contact form (Phase 5)
 
-Don't extend the old components. `eslint.config.mjs` has temporary exceptions for four of them; remove those when the files are replaced.
+The old design's components, `src/config/`, `src/types/index.ts` and the lower part of `globals.css` are unused by the page but stay until Phase 6. Don't import from them or extend them. `eslint.config.mjs` has temporary exceptions for three of the old files; remove those with the files.
+
+When adding a `--text-*` size to `globals.css`, add its name to `src/lib/utils.ts` too, or `cn()` will treat it as a colour.
 
 ## Checks
 

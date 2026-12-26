@@ -2,7 +2,7 @@
 
 My portfolio as a software engineer: projects, experience, certifications and a contact form.
 
-A redesign is in progress on the `redesign` branch. The code still shows the old design until the new sections land.
+A redesign is in progress on the `redesign` branch. The page is a shell until the new sections land.
 
 ## Tech Stack
 
@@ -40,13 +40,17 @@ NEXT_PUBLIC_WEB3FORM_KEY=your-access-key
 src/
 ├── app/            # Layout, page and global styles
 ├── components/
-│   ├── layout/     # Navigation
+│   ├── layout/     # Nav, mobile menu and footer
 │   ├── sections/   # Page sections
 │   └── ui/         # Shared UI
-├── config/         # Site content (moves to src/content in the redesign)
-├── lib/            # Utilities
+├── content/        # Site content as plain data
+├── lib/            # Content functions and utilities
 └── types/          # TypeScript types
 ```
+
+To change text on the site, edit the files in `src/content/`. The page reads them through `src/lib/content.ts`.
+
+The old design's components and `src/config/` are still in the repo and will be removed at the end of the redesign.
 
 The page is statically rendered at build time.
 
