@@ -34,12 +34,13 @@ The colours, type, layout and "don't use" list are in `SPEC.md`.
 
 Phases 1 (setup), 2 (foundation) and 3 (static page) are done. Every section is built, and each drawing shows its finished frame. Still to come:
 
-- `ScenePlayer` and the keyframes (Phase 4). The drawings already mark their moving parts with `Anim`, which sets a class such as `anim-rise` plus `--delay`, `--duration` and `--from`.
+- The other seven animations (Phase 4). `ScenePlayer` works and EcoGrade is animated. Each remaining drawing needs its keyframes in `globals.css` and `isAnimated` in `src/components/scenes/index.ts`; remove that flag once all eight are done.
 - Sending the contact form (Phase 5). Its button does nothing yet.
 
 How the drawings work:
 
 - Each file in `src/components/scenes/` has a full version and a compact one. `Scene` picks by the width of its container, not the screen.
+- `Anim` marks a moving part. It sets a class such as `anim-rise` plus `--delay`, `--duration` and `--from`; the motion is in `globals.css`.
 - `src/components/scenes/index.ts` matches drawings to projects by `id` and sets their placement.
 - A project with no drawing shows its `image`, or just its text on the block colour.
 
