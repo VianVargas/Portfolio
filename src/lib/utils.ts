@@ -6,7 +6,16 @@ import { extendTailwindMerge } from "tailwind-merge";
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      text: ["name", "section", "subsection", "project", "intro", "lead"],
+      text: [
+        "name",
+        "section",
+        "subsection",
+        "project",
+        "project-full",
+        "project-scene",
+        "intro",
+        "lead",
+      ],
     },
   },
 });
