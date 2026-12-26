@@ -4,18 +4,6 @@ import nextTypescript from "eslint-config-next/typescript";
 const eslintConfig = [
   ...nextVitals,
   ...nextTypescript,
-  // Temporary: these files belong to the old design and will be replaced.
-  // Remove both exceptions by the clean-up phase of the redesign.
-  {
-    files: [
-      "src/components/sections/Certifications.tsx",
-    ],
-    rules: { "react-hooks/set-state-in-effect": "warn" },
-  },
-  {
-    files: ["src/components/layout/LinuxTopBar.tsx"],
-    rules: { "react-hooks/immutability": "warn" },
-  },
   { ignores: [".next/**", "out/**", "build/**", "next-env.d.ts"] },
 ];
 
