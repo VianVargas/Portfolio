@@ -22,7 +22,7 @@ export default function Button({
   ...props
 }: LinkProps | ButtonProps) {
   const classes = cn(
-    "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2.5 px-6.5 py-3.5 font-bold transition-transform duration-200 active:scale-[0.97] disabled:cursor-default motion-reduce:transition-none",
+    "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2.5 px-6.5 py-4 font-bold transition-transform duration-200 active:scale-[0.97] disabled:cursor-default motion-reduce:transition-none",
     VARIANTS[variant],
     className,
   );

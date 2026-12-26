@@ -1,10 +1,28 @@
 import Footer from "@/components/layout/Footer";
 import Nav from "@/components/layout/Nav";
-import Button from "@/components/ui/Button";
-import { getSite } from "@/lib/content";
+import Contact from "@/components/sections/Contact";
+import Credentials from "@/components/sections/Credentials";
+import Experience from "@/components/sections/Experience";
+import Hero from "@/components/sections/Hero";
+import Intro from "@/components/sections/Intro";
+import Projects from "@/components/sections/Projects";
+import {
+  getCertifications,
+  getExperience,
+  getProjects,
+  getSite,
+  getTechStack,
+} from "@/lib/content";
 
 export default async function Home() {
-  const site = await getSite();
+  const [site, projects, experience, certifications, techStack] =
+    await Promise.all([
+      getSite(),
+      getProjects(),
+      getExperience(),
+      getCertifications(),
+      getTechStack(),
+    ]);
 
   return (
     <>
@@ -24,30 +42,17 @@ export default async function Home() {
         tabIndex={-1}
         className="focus-visible:shadow-none focus-visible:outline-none"
       >
-        {/* Placeholder hero and section anchors until the static page is built. */}
-        <section className="min-h-[90vh] bg-royal px-5 pt-32 pb-16 text-paper wide:min-h-225 wide:px-16 wide:pt-46">
-          <h1 className="display text-name">
-            {site.name.split(" ").map((word) => (
-              <span key={word} className="block">
-                {word}{" "}
-              </span>
-            ))}
-          </h1>
-          <p className="mt-10 text-2xl leading-tight font-semibold">
-            {site.role}
-            <br />
-            {site.location}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="#contact">Get in touch</Button>
-            <Button href={site.resume} download variant="ink">
-              Download résumé
-            </Button>
-          </div>
-        </section>
-        {site.nav.map((link) => (
-          <div key={link.href} id={link.href.slice(1)} />
-        ))}
+        <Hero site={site} />
+        <Intro text={site.intro} />
+        <Projects projects={projects} />
+        <Experience entries={experience} />
+        <Credentials certifications={certifications} techStack={techStack} />
+        <Contact
+          line={site.contactLine}
+          email={site.email}
+          github={site.github}
+          linkedin={site.linkedin}
+        />
       </main>
 
       <Footer name={site.name} />

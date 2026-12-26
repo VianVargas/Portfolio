@@ -9,7 +9,6 @@ const eslintConfig = [
   {
     files: [
       "src/components/sections/Certifications.tsx",
-      "src/components/sections/Projects.tsx",
     ],
     rules: { "react-hooks/set-state-in-effect": "warn" },
   },

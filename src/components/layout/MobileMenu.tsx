@@ -64,7 +64,7 @@ export default function MobileMenu({ links, github, linkedin }: Props) {
       <div
         id={PANEL_ID}
         hidden={!isOpen}
-        className="absolute inset-x-0 top-full mt-4 bg-ink px-5 py-4 text-2xl"
+        className="absolute inset-x-0 top-full mt-4 bg-ink px-gutter py-4 text-2xl"
       >
         <ul>
           {links.map((link) => (

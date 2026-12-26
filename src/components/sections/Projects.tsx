@@ -1,203 +1,206 @@
-"use client";
-
-import { useState, useEffect } from "react";
-import { motion, PanInfo } from "motion/react";
 import Image from "next/image";
-import { Play } from "lucide-react";
-import type { ThemeMode, ProjectItem } from "@/types";
-import { PROJECTS } from "@/config/projects";
+import { Fragment, type ReactNode } from "react";
+import { DRAWINGS } from "@/components/scenes";
+import { cn } from "@/lib/utils";
+import type { BlockTone, Project } from "@/types/content";
 
-interface Props {
-  themeMode?: ThemeMode;
-  onSelectProject: (p: ProjectItem) => void;
-}
-
-const iconPaths: Record<string, string> = {
-  ecograde: "/assets/projects/icons/ecograde.webp",
-  splittr: "/assets/projects/icons/splittr.webp",
-  "underwater-xplorers": "/assets/projects/icons/xplorers.webp",
-  lifestream: "/assets/projects/icons/lifestream.webp",
+const TONES: Record<BlockTone, string> = {
+  royal: "bg-royal text-paper",
+  ink: "bg-ink text-paper",
+  sky: "bg-sky text-ink",
+  mist: "bg-mist text-ink",
+  paper: "bg-paper text-ink",
+  navy: "bg-navy text-paper",
 };
 
-const SWIPE_THRESHOLD = 60;
-const SWIPE_VELOCITY = 400;
+/** Lets joined names such as EcoGrade break between their words. */
+function Title({ children }: { children: string }) {
+  return children.split(/(?<=[a-z])(?=[A-Z])/).map((part, index) => (
+    <Fragment key={part}>
+      {index > 0 && <wbr />}
+      {part}
+    </Fragment>
+  ));
+}
 
-export default function Projects({
-  themeMode = "dark",
-  onSelectProject,
-}: Props) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [windowWidth, setWindowWidth] = useState(1024);
+function Copy({ project }: { project: Project }) {
+  return (
+    <>
+      <p className="max-w-125 text-lead text-pretty">{project.summary}</p>
+      <p className="mt-3 text-[1.0625rem] opacity-85">{project.detail}</p>
+    </>
+  );
+}
 
-  const isLight = themeMode === "light";
-  const isMobile = windowWidth < 640;
+interface BlockProps {
+  project: Project;
+  /** The drawing or image. Without one, the block is just text on colour. */
+  visual: ReactNode;
+}
 
-  useEffect(() => {
-    setWindowWidth(window.innerWidth);
-    const handleResize = () => setWindowWidth(window.innerWidth);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+interface FullBlockProps extends BlockProps {
+  side: "left" | "right";
+  columns?: string;
+}
 
-  const paginate = (direction: number) => {
-    setActiveIndex((prev) => {
-      const next = prev + direction;
-      if (next < 0) return PROJECTS.length - 1;
-      if (next >= PROJECTS.length) return 0;
-      return next;
-    });
-  };
+function FullBlock({ project, visual, side, columns }: FullBlockProps) {
+  return (
+    <article
+      className={cn(
+        "wide:col-span-2 wide:grid wide:items-end",
+        TONES[project.tone],
+        visual &&
+          (side === "right"
+            ? "wide:grid-cols-[1fr_59.72%]"
+            : "wide:grid-cols-[59.72%_1fr]"),
+        visual && columns,
+      )}
+    >
+      <div
+        className={cn(
+          "px-gutter pt-14 pb-10 wide:pt-16 wide:pb-16",
+          visual && "wide:pr-10",
+          visual && side === "left" && "wide:order-last wide:pl-14",
+        )}
+      >
+        <h3 className="display mb-3.5 text-project-full">
+          <Title>{project.title}</Title>
+        </h3>
+        <Copy project={project} />
+      </div>
+      {visual}
+    </article>
+  );
+}
 
-  const handleDragEnd = (_: unknown, info: PanInfo) => {
-    if (info.offset.x > SWIPE_THRESHOLD || info.velocity.x > SWIPE_VELOCITY) {
-      paginate(-1);
-    } else if (
-      info.offset.x < -SWIPE_THRESHOLD ||
-      info.velocity.x < -SWIPE_VELOCITY
-    ) {
-      paginate(1);
-    }
-  };
+function HalfBlock({
+  project,
+  visual,
+  side,
+}: BlockProps & { side: "top" | "bottom" }) {
+  const isLeft = project.layout === "left";
+  return (
+    <article
+      className={cn(
+        "flex flex-col",
+        TONES[project.tone],
+        isLeft ? "wide:col-start-1" : "wide:col-start-2",
+      )}
+    >
+      <div
+        className={cn(
+          "px-gutter pt-14 pb-10 wide:pr-12",
+          !isLeft && "wide:pl-12",
+          side === "top" && "wide:order-last wide:pb-16",
+        )}
+      >
+        <h3 className="display mb-3.5 text-project">
+          <Title>{project.title}</Title>
+        </h3>
+        <Copy project={project} />
+      </div>
+      {visual && (
+        <div className={cn(side === "bottom" && "mt-auto")}>{visual}</div>
+      )}
+    </article>
+  );
+}
 
+function SceneBlock({ project, visual }: BlockProps) {
+  return (
+    <article className="relative bg-ink text-paper wide:col-span-2">
+      {/* On wide screens the text sits on top of the drawing. */}
+      <div className="px-gutter pt-14 pb-10 wide:pointer-events-none wide:absolute wide:inset-0 wide:z-10 wide:flex wide:flex-col wide:justify-between wide:pb-[8.3vw]">
+        <h3 className="display mb-3.5 max-w-[9em] text-project-scene">
+          <Title>{project.title}</Title>
+        </h3>
+        <div className="wide:max-w-[min(32vw,28.75rem)]">
+          <Copy project={project} />
+        </div>
+      </div>
+      {/* On small screens the drawing is cropped around its subject. */}
+      <div className="relative h-100 overflow-hidden sm:h-130 wide:h-auto">
+        <div className="absolute left-1/2 aspect-[1440/700] h-full -translate-x-[66%] wide:static wide:h-auto wide:translate-x-0">
+          {visual}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function getVisual({ id, image, layout }: Project) {
+  const entry = DRAWINGS[id];
+  if (entry) {
+    const { Drawing, frame, side, columns } = entry;
+    return {
+      side,
+      columns,
+      visual: (
+        <div className={frame}>
+          <Drawing />
+        </div>
+      ),
+    };
+  }
+  if (image) {
+    return {
+      visual: (
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          sizes={`(min-width: 56.25rem) ${layout === "full" ? 60 : 53}vw, 100vw`}
+          className="h-auto w-full"
+        />
+      ),
+    };
+  }
+  return { visual: null };
+}
+
+function ProjectBlock({ project }: { project: Project }) {
+  const { visual, side, columns } = getVisual(project);
+
+  if (project.layout === "left" || project.layout === "right") {
+    return (
+      <HalfBlock
+        project={project}
+        visual={visual}
+        side={side === "bottom" ? "bottom" : "top"}
+      />
+    );
+  }
+  if (project.layout === "scene" && visual) {
+    return <SceneBlock project={project} visual={visual} />;
+  }
+  return (
+    <FullBlock
+      project={project}
+      visual={visual}
+      side={side === "left" ? "left" : "right"}
+      columns={columns}
+    />
+  );
+}
+
+interface Props {
+  projects: Project[];
+}
+
+export default function Projects({ projects }: Props) {
   return (
     <section
       id="projects"
-      className="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto overflow-hidden"
+      aria-labelledby="projects-heading"
+      className="relative bg-ink wide:grid wide:grid-cols-[760fr_680fr]"
     >
-      <div className="space-y-6">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="space-y-3 text-center"
-        >
-          <div
-            className={`inline-flex items-center gap-2 px-3 py-1 rounded-md border text-xs font-mono mx-auto ${
-              isLight
-                ? "bg-blue-50 border-blue-200 text-blue-800"
-                : "bg-white/5 border-white/10 text-slate-400"
-            }`}
-          >
-            <span>-projects</span>
-          </div>
-
-          <h2
-            className={`text-3xl sm:text-4xl font-bold tracking-tight font-sans ${
-              isLight ? "text-slate-900" : "text-white"
-            }`}
-          >
-            Featured Showcase
-          </h2>
-        </motion.div>
-
-        <div className="relative py-4 my-4 flex flex-col items-center justify-center min-h-[460px]">
-          <motion.div
-            drag="x"
-            dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.12}
-            onDragEnd={handleDragEnd}
-            className="relative w-full max-w-2xl h-[380px] sm:h-[400px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y"
-          >
-            {PROJECTS.map((proj, idx) => {
-              const total = PROJECTS.length;
-              let offset = idx - activeIndex;
-              if (offset < -1) offset += total;
-              if (offset > 1) offset -= total;
-
-              const isActive = offset === 0;
-              const iconSrc = iconPaths[proj.id];
-
-              return (
-                <motion.div
-                  key={proj.id}
-                  animate={{
-                    x:
-                      offset === -1
-                        ? isMobile
-                          ? "-30%"
-                          : "-28%"
-                        : offset === 1
-                          ? isMobile
-                            ? "30%"
-                            : "28%"
-                          : 0,
-                    rotate: offset === -1 ? -6 : offset === 1 ? 6 : 0,
-                    scale: isActive ? 1 : isMobile ? 0.9 : 0.88,
-                    opacity: isActive ? 1 : isMobile ? 0.9 : 0.75,
-                    zIndex: isActive ? 20 : 10,
-                  }}
-                  transition={{ type: "spring", bounce: 0.15, duration: 0.55 }}
-                  onTap={() => setActiveIndex(idx)}
-                  className={`absolute w-[80%] sm:w-[500px] rounded-[28px] p-6 sm:p-7 border ${
-                    isLight
-                      ? "bg-white border-slate-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.08)] text-slate-800"
-                      : "bg-slate-900/95 border-white/15 shadow-[0_25px_60px_rgba(0,0,0,0.6)] text-white"
-                  }`}
-                >
-                  <div className="space-y-6">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-3 py-1 rounded-full bg-slate-950 text-slate-100 font-mono text-[11px] font-bold tracking-wider uppercase border border-slate-800 shadow-sm flex items-center gap-1.5">
-                        <span className="text-blue-400">{"{"}</span>
-                        <span>{proj.type}</span>
-                        <span className="text-blue-400">{"}"}</span>
-                      </span>
-                    </div>
-
-                    <div className="flex items-start gap-4 pt-1">
-                      {iconSrc && (
-                        <Image
-                          src={iconSrc}
-                          alt={proj.title}
-                          width={64}
-                          height={64}
-                          unoptimized
-                          className="w-16 h-16 rounded-2xl shrink-0 shadow-xl"
-                        />
-                      )}
-
-                      <div className="space-y-1">
-                        <h3
-                          className={`text-xl sm:text-2xl font-bold font-mono tracking-tight ${
-                            isLight ? "text-slate-900" : "text-white"
-                          }`}
-                        >
-                          {proj.title}
-                        </h3>
-                        <p
-                          className={`text-xs sm:text-sm leading-relaxed ${
-                            isLight ? "text-slate-600" : "text-slate-300"
-                          }`}
-                        >
-                          {proj.shortDesc}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="pt-2 flex flex-col sm:flex-row items-center gap-2.5">
-                      <motion.button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onSelectProject(proj);
-                        }}
-                        whileTap={{ scale: 0.96 }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 450,
-                          damping: 22,
-                        }}
-                        className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-900 text-white font-mono text-xs font-bold border border-slate-800 flex items-center justify-center gap-2 shadow-md cursor-pointer group"
-                      >
-                        <Play className="w-3.5 h-3.5 text-blue-400 fill-blue-400 group-hover:scale-110 transition-transform" />
-                        <span>View Details</span>
-                      </motion.button>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        </div>
-      </div>
+      <h2 id="projects-heading" className="sr-only">
+        Projects
+      </h2>
+      {projects.map((project) => (
+        <ProjectBlock key={project.id} project={project} />
+      ))}
     </section>
   );
 }

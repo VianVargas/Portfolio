@@ -6,7 +6,7 @@ interface Props {
 
 export default function Footer({ name }: Props) {
   return (
-    <footer className="flex items-center gap-4.5 bg-ink px-5 py-9 text-paper wide:px-16">
+    <footer className="flex items-center gap-4.5 bg-ink px-gutter py-9 text-paper">
       <Logo className="w-7" />
       <p>
         &copy; {new Date().getFullYear()} {name}

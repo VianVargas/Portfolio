@@ -15,7 +15,7 @@ export default function Nav({ links, github, linkedin }: Props) {
   return (
     <nav
       aria-label="Main"
-      className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-5 pt-5 font-semibold text-paper wide:px-16 wide:pt-9"
+      className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-gutter pt-5 font-semibold text-paper wide:pt-9"
     >
       <Logo className="w-10.5" />
 
