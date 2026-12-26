@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Fragment, type ReactNode } from "react";
 import { DRAWINGS } from "@/components/scenes";
+import ScenePlayer from "@/components/scenes/ScenePlayer";
 import { cn } from "@/lib/utils";
 import type { BlockTone, Project } from "@/types/content";
 
@@ -128,16 +129,22 @@ function SceneBlock({ project, visual }: BlockProps) {
   );
 }
 
-function getVisual({ id, image, layout }: Project) {
+function getVisual({ id, title, image, layout }: Project) {
   const entry = DRAWINGS[id];
   if (entry) {
-    const { Drawing, frame, side, columns } = entry;
+    const { Drawing, frame, side, columns, isAnimated } = entry;
     return {
       side,
       columns,
       visual: (
         <div className={frame}>
-          <Drawing />
+          {isAnimated ? (
+            <ScenePlayer title={title}>
+              <Drawing />
+            </ScenePlayer>
+          ) : (
+            <Drawing />
+          )}
         </div>
       ),
     };

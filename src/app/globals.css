@@ -85,11 +85,81 @@
   }
 }
 
-/* Drawings. Without a player these rules show the finished frame, so anything
-   that ends up gone has to start hidden. */
+/* Drawings. Without ScenePlayer these show the finished frame, so anything that
+   ends up gone has to start hidden. */
 .anim-gone,
 .anim-blip {
   opacity: 0;
+}
+
+/* `both` keeps each part on its first frame through its delay. */
+.scene-animated .anim {
+  transform-box: fill-box;
+  animation: var(--name) var(--duration, var(--default-duration, 0.6s))
+    cubic-bezier(0.16, 1, 0.3, 1) var(--delay) both;
+}
+
+.scene-held .anim {
+  animation-play-state: paused;
+}
+
+.anim-belt {
+  --name: scene-belt;
+  --default-duration: 1.5s;
+}
+
+.anim-grow {
+  --name: scene-grow;
+  --default-duration: 0.7s;
+  transform-origin: left;
+}
+
+.anim-pop {
+  --name: scene-pop;
+  transform-origin: center;
+}
+
+.anim-rise {
+  --name: scene-rise;
+}
+
+.anim-snap {
+  --name: scene-snap;
+  --default-duration: 0.5s;
+  transform-origin: center;
+}
+
+@keyframes scene-belt {
+  from {
+    transform: translateX(-520px);
+  }
+}
+
+@keyframes scene-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes scene-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes scene-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes scene-snap {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
+  }
 }
 
 /* Old design. Everything from here to the reduced-motion rules goes in the
