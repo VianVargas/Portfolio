@@ -32,13 +32,18 @@ The colours, type, layout and "don't use" list are in `SPEC.md`.
 
 ## Current State
 
-Phases 1 (setup) and 2 (foundation) are done. The page is a shell: nav, a placeholder hero, empty section anchors and the footer. Still to come:
+Phases 1 (setup), 2 (foundation) and 3 (static page) are done. Every section is built, and each drawing shows its finished frame. Still to come:
 
-- The sections in `src/components/sections/` (Phase 3)
-- The drawings and their animations in `src/components/scenes/` (Phases 3 and 4)
-- The working contact form (Phase 5)
+- `ScenePlayer` and the keyframes (Phase 4). The drawings already mark their moving parts with `Anim`, which sets a class such as `anim-rise` plus `--delay`, `--duration` and `--from`.
+- Sending the contact form (Phase 5). Its button does nothing yet.
 
-The old design's components, `src/config/`, `src/types/index.ts` and the lower part of `globals.css` are unused by the page but stay until Phase 6. Don't import from them or extend them. `eslint.config.mjs` has temporary exceptions for three of the old files; remove those with the files.
+How the drawings work:
+
+- Each file in `src/components/scenes/` has a full version and a compact one. `Scene` picks by the width of its container, not the screen.
+- `src/components/scenes/index.ts` matches drawings to projects by `id` and sets their placement.
+- A project with no drawing shows its `image`, or just its text on the block colour.
+
+The old design's components, `src/config/`, `src/types/index.ts` and the lower part of `globals.css` are unused by the page but stay until Phase 6. Don't import from them or extend them. `eslint.config.mjs` has temporary exceptions for two of the old files; remove those with the files.
 
 When adding a `--text-*` size to `globals.css`, add its name to `src/lib/utils.ts` too, or `cn()` will treat it as a colour.
 

@@ -2,7 +2,7 @@
 
 My portfolio as a software engineer: projects, experience, certifications and a contact form.
 
-A redesign is in progress on the `redesign` branch. The page is a shell until the new sections land.
+A redesign is in progress on the `redesign` branch. The page is built; the animations and contact form are next.
 
 ## Tech Stack
 
@@ -41,6 +41,7 @@ src/
 ├── app/            # Layout, page and global styles
 ├── components/
 │   ├── layout/     # Nav, mobile menu and footer
+│   ├── scenes/     # Project drawings
 │   ├── sections/   # Page sections
 │   └── ui/         # Shared UI
 ├── content/        # Site content as plain data
