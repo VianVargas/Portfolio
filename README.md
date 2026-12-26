@@ -2,7 +2,7 @@
 
 My portfolio as a software engineer: projects, experience, certifications and a contact form.
 
-A redesign is in progress on the `redesign` branch. The page is built; the animations and contact form are next.
+A redesign is in progress on the `redesign` branch. The page and its animations are built; the contact form is next.
 
 ## Tech Stack
 
