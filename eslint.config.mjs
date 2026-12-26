@@ -8,7 +8,6 @@ const eslintConfig = [
   // Remove both exceptions by the clean-up phase of the redesign.
   {
     files: [
-      "src/app/page.tsx",
       "src/components/sections/Certifications.tsx",
       "src/components/sections/Projects.tsx",
     ],
