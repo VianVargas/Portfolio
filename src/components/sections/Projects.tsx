@@ -109,7 +109,7 @@ function HalfBlock({
 
 function SceneBlock({ project, visual }: BlockProps) {
   return (
-    <article className="relative bg-ink text-paper wide:col-span-2">
+    <article className="relative bg-dusk text-paper wide:col-span-2 wide:bg-ink">
       {/* On wide screens the text sits on top of the drawing. */}
       <div className="px-gutter pt-14 pb-10 wide:pointer-events-none wide:absolute wide:inset-0 wide:z-10 wide:flex wide:flex-col wide:justify-between wide:pb-[8.3vw]">
         <h3 className="display mb-3.5 max-w-[9em] text-project-scene">
@@ -131,7 +131,7 @@ function CroppedScene({ title, children }: { title: string; children: ReactNode 
       title={title}
       className="h-100 overflow-hidden sm:h-130 wide:h-auto"
     >
-      <div className="absolute left-1/2 aspect-[1440/700] h-full -translate-x-[66%] wide:static wide:h-auto wide:translate-x-0">
+      <div className="absolute left-1/2 aspect-[1440/700] h-full -translate-x-[66%] sm:-translate-x-[57%] wide:static wide:h-auto wide:translate-x-0">
         {children}
       </div>
     </ScenePlayer>

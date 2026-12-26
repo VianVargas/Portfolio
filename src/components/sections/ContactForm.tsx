@@ -148,7 +148,7 @@ export default function ContactForm({ email }: Props) {
         type="submit"
         variant="ink"
         aria-disabled={isSending}
-        className="mt-3.5 aria-disabled:cursor-default"
+        className="mt-3.5 max-sm:w-full aria-disabled:cursor-default"
       >
         <Mail aria-hidden="true" size={20} strokeWidth={1.7} />
         {isSending ? "Sending..." : "Send message"}
