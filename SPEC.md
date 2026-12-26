@@ -2,7 +2,7 @@
 
 A single-page portfolio for a software engineer: projects, experience, certifications and a way to get in touch.
 
-This describes the finished redesign. The full brief, including the build phases, is `REDESIGN_PROMPT.md`. See `AGENTS.md` for what is built so far.
+The original redesign brief is `REDESIGN_PROMPT.md`. `AGENTS.md` has the development standards.
 
 ## Tech Stack
 
@@ -109,7 +109,7 @@ Inventory System, Leave Management System, Architectural Website and Event Booki
 - Text contrast of at least 4.5:1, or 3:1 for large text
 - Visible focus on every control, a skip link, and one `h1` with headings in order
 - Touch targets of at least 44px
-- Photo served through `next/image` with `priority` and real dimensions
+- Photo served through `next/image` with `preload` and real dimensions
 - Page title, description, Open Graph image and favicon set
 - Lighthouse on mobile: 95 or higher for Accessibility, Best Practices and SEO, and 90 or higher for Performance
 - No console errors or hydration warnings

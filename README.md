@@ -2,8 +2,6 @@
 
 My portfolio as a software engineer: projects, experience, certifications and a contact form.
 
-A redesign is in progress on the `redesign` branch. The new page is built; removing the old code and final checks are next.
-
 ## Tech Stack
 
 - Next.js 16 (App Router) and React 19
@@ -13,8 +11,6 @@ A redesign is in progress on the `redesign` branch. The new page is built; remov
 - Web3Forms for the contact form
 - pnpm
 - Vercel
-
-The old components also use `motion`, which will be removed with them.
 
 ## Getting Started
 
@@ -53,12 +49,10 @@ src/
 
 To change text on the site, edit the files in `src/content/`. The page reads them through `src/lib/content.ts`.
 
-The old design's components and `src/config/` are still in the repo and will be removed at the end of the redesign.
-
 The page is statically rendered at build time.
 
 ## More
 
 - `SPEC.md`: design, page structure and quality bar
-- `AGENTS.md`: development standards and current state
-- `REDESIGN_PROMPT.md`: the redesign brief and its phases
+- `AGENTS.md`: development standards and how the drawings work
+- `REDESIGN_PROMPT.md`: the original redesign brief

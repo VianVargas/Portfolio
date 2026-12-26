@@ -2,17 +2,11 @@
 
 Read this file, `SPEC.md` and `README.md` before planning or coding.
 
-The site is being redesigned on the `redesign` branch. While that is in progress, `REDESIGN_PROMPT.md` is the brief and `docs/design-reference.html` is the visual reference. If anything conflicts, follow this order:
-
-1. `REDESIGN_PROMPT.md`
-2. `docs/design-reference.html`
-3. The existing code
-
-Work through the phases in the brief in order, and wait for approval between them.
+`SPEC.md` describes the design and the quality bar. `REDESIGN_PROMPT.md` is the original brief for the redesign, kept for background. If they conflict, follow the brief.
 
 ## Ground Rules
 
-- Work on `redesign`. Never commit to `master`. Don't push or merge unless asked.
+- Work on a branch. Never commit to `master`. Don't push or merge unless asked.
 - Use `pnpm` only. Don't use `npm`, `yarn` or `bun`.
 - Ask before adding a dependency.
 - Never print or commit `.env.local`.
@@ -22,19 +16,15 @@ Work through the phases in the brief in order, and wait for approval between the
 ## Code Standards
 
 - **TypeScript:** strict mode. No `any`, no `@ts-ignore`.
-- **Next.js 16, App Router:** use Server Components by default. In the new design only the animation player, contact form and mobile menu need `'use client'`.
+- **Next.js 16, App Router:** use Server Components by default. Only the animation player, contact form and mobile menu need `'use client'`.
 - **Rendering:** pages are statically rendered at build time. There is no static export (`output: 'export'`), because a CMS that needs a server may be added later. Don't install a CMS or database now.
 - **Styling:** Tailwind CSS 4 utilities with the `cn` helper. Use theme tokens by name, not raw hex. Keep custom CSS in `globals.css`.
-- **Animation:** plain CSS keyframes. Animate only `transform`, `opacity` and SVG `stroke-dashoffset`. Don't use `motion` in new code; it goes once the old components are gone.
+- **Animation:** plain CSS keyframes. Animate only `transform`, `opacity` and SVG `stroke-dashoffset`.
 - **Content:** kept as plain data, apart from components. Components never import content files; the page calls the functions in `src/lib/content.ts` and passes data down as props.
 
 The colours, type, layout and "don't use" list are in `SPEC.md`.
 
-## Current State
-
-Phases 1 (setup), 2 (foundation), 3 (static page), 4 (animations) and 5 (contact form and résumé) are done. Still to come:
-
-- Removing the old code, then checking the quality bar (Phase 6).
+## How It Works
 
 How the drawings work:
 
@@ -44,13 +34,13 @@ How the drawings work:
 - `src/components/scenes/index.ts` matches drawings to projects by `id` and sets their placement.
 - A project with no drawing shows its `image`, or just its text on the block colour.
 
-The old design's components, `src/config/`, `src/types/index.ts` and the lower part of `globals.css` are unused by the page but stay until Phase 6. Don't import from them or extend them. `eslint.config.mjs` has temporary exceptions for two of the old files; remove those with the files.
+The favicon, touch icon and link preview image are files in `src/app/`. The preview image is a picture of the hero, so remake it if the name, role or photo changes.
 
 When adding a `--text-*` size to `globals.css`, add its name to `src/lib/utils.ts` too, or `cn()` will treat it as a colour.
 
 ## Checks
 
-After each phase:
+After each change:
 
 1. Run `pnpm lint` and `pnpm build`. The build output should list `/` as static.
 2. Look at the page in a browser at 390px and 1440px.
