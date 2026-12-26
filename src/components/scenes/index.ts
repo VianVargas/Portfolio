@@ -32,18 +32,18 @@ export const DRAWINGS: Partial<Record<string, ProjectDrawing>> = {
   "inventory-system": {
     Drawing: Inventory,
     side: "left",
-    frame: "pl-gutter wide:pt-16",
+    frame: "pl-gutter max-wide:max-w-140 wide:pt-16",
   },
   "leave-management-system": {
     Drawing: LeaveManagement,
     side: "bottom",
-    frame: "px-gutter wide:pr-12",
+    frame: "px-gutter max-wide:max-w-145 wide:pr-12",
   },
   "architectural-website": { Drawing: Architecture, side: "top" },
   "event-booking": {
     Drawing: EventBooking,
     side: "right",
-    frame: "px-gutter pb-16 wide:py-22 wide:pl-0",
+    frame: "px-gutter pb-16 max-wide:max-w-145 wide:py-22 wide:pl-0",
     columns: "wide:grid-cols-[1fr_64.17%]",
   },
   "underwater-xplorers": { Drawing: Underwater, side: "bottom" },

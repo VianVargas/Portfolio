@@ -42,9 +42,10 @@ interface CardProps {
   y: number;
   width: number;
   title: string;
+  titleSize?: number;
 }
 
-function BalanceCard({ x, y, width, title }: CardProps) {
+function BalanceCard({ x, y, width, title, titleSize = 14 }: CardProps) {
   return (
     <>
       <rect
@@ -55,7 +56,7 @@ function BalanceCard({ x, y, width, title }: CardProps) {
         fill={C.white}
         stroke={C.line}
       />
-      <Label x={x + 16} y={y + 28} size={14} fill={C.slate}>
+      <Label x={x + 16} y={y + 28} size={titleSize} fill={C.slate}>
         {title}
       </Label>
     </>
@@ -243,43 +244,42 @@ function Full() {
   );
 }
 
+const ROW_HEIGHT = 70;
+
 function CompactRow({ row, y }: { row: LedgerRow; y: number }) {
   return (
     <>
-      <rect x={16} y={y} width={368} height={62} fill={row.fill ?? C.white} />
-      <Label x={32} y={y + 27} size={16} weight={600}>
+      <rect x={16} y={y} width={368} height={ROW_HEIGHT} fill={row.fill ?? C.white} />
+      <Label x={32} y={y + 30} size={18} weight={600}>
         {row.period}
       </Label>
-      <Label x={32} y={y + 48} size={14} fill={C.slate}>
+      <Label x={32} y={y + 54} size={18} fill={C.slate}>
         {row.detail}
       </Label>
-      <Label x={272} y={y + 37} size={17} anchor="end">
+      <Label x={272} y={y + 42} size={18} anchor="end">
         {row.vacation}
       </Label>
-      <Label x={368} y={y + 37} size={17} weight={700} anchor="end">
+      <Label x={368} y={y + 42} size={18} weight={700} anchor="end">
         {row.balance}
       </Label>
-      <path d={`M16 ${y + 62}H384`} stroke={C.line} />
+      <path d={`M16 ${y + ROW_HEIGHT}H384`} stroke={C.line} />
     </>
   );
 }
 
 function Compact() {
   return (
-    <Frame width={400} height={446} background={C.paper}>
-      <Label x={16} y={42} size={24} weight={700}>
+    <Frame width={400} height={456} background={C.paper}>
+      <Label x={16} y={50} size={24} weight={700}>
         Leave card
-      </Label>
-      <Label x={16} y={67} size={15} fill={C.slate}>
-        Sample employee
       </Label>
       <Anim name="press" at={3500}>
         <Pill
-          x={248}
-          y={24}
-          width={136}
-          height={42}
-          size={16}
+          x={236}
+          y={20}
+          width={148}
+          height={44}
+          size={18}
           fill={C.royal}
           color={C.white}
         >
@@ -287,23 +287,23 @@ function Compact() {
         </Pill>
       </Anim>
 
-      <BalanceCard x={16} y={88} width={178} title="Vacation leave" />
-      <VacationBalance x={32} y={156} />
-      <BalanceCard x={206} y={88} width={178} title="Sick leave" />
-      <SickBalance x={222} y={156} />
+      <BalanceCard x={16} y={80} width={178} title="Vacation leave" titleSize={18} />
+      <VacationBalance x={32} y={150} />
+      <BalanceCard x={206} y={80} width={178} title="Sick leave" titleSize={18} />
+      <SickBalance x={222} y={150} />
 
-      <rect x={16} y={200} width={368} height={38} fill={C.ink} />
-      <Label x={32} y={225} size={15} weight={600} fill={C.paper}>
+      <rect x={16} y={188} width={368} height={42} fill={C.ink} />
+      <Label x={32} y={215} size={18} weight={600} fill={C.paper}>
         Period
       </Label>
-      <Label x={272} y={225} size={15} weight={600} fill={C.paper} anchor="end">
+      <Label x={272} y={215} size={18} weight={600} fill={C.paper} anchor="end">
         Vacation
       </Label>
-      <Label x={368} y={225} size={15} weight={600} fill={C.paper} anchor="end">
+      <Label x={368} y={215} size={18} weight={600} fill={C.paper} anchor="end">
         Balance
       </Label>
       {LEDGER.slice(1).map((row, index) => {
-        const content = <CompactRow row={row} y={238 + index * 62} />;
+        const content = <CompactRow row={row} y={230 + index * ROW_HEIGHT} />;
         return row.at === undefined ? (
           <g key={row.period}>{content}</g>
         ) : (
@@ -317,5 +317,5 @@ function Compact() {
 }
 
 export default function LeaveManagement() {
-  return <Scene full={<Full />} compact={<Compact />} />;
+  return <Scene full={<Full />} compact={<Compact />} isCompactUntilWide />;
 }

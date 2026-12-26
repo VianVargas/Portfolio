@@ -35,6 +35,7 @@ interface CalendarProps {
   rowHeight: number;
   firstDay: number;
   lastDay: number;
+  weekdaySize?: number;
 }
 
 function Calendar({
@@ -44,6 +45,7 @@ function Calendar({
   rowHeight,
   firstDay,
   lastDay,
+  weekdaySize = 14,
 }: CalendarProps) {
   const days = Array.from(
     { length: lastDay - firstDay + 1 },
@@ -58,7 +60,7 @@ function Calendar({
           key={index}
           x={x + index * columnWidth}
           y={y - 42}
-          size={14}
+          size={weekdaySize}
           weight={600}
           fill={C.slate}
           anchor="middle"
@@ -128,6 +130,7 @@ interface DetailProps {
   label: string;
   value: string;
   at: number;
+  labelSize?: number;
   valueSize?: number;
   valueColor?: string;
 }
@@ -139,12 +142,13 @@ function Detail({
   label,
   value,
   at,
+  labelSize = 15,
   valueSize = 17,
   valueColor = C.paper,
 }: DetailProps) {
   return (
     <Anim name="rise" at={at}>
-      <Label x={left} y={y} size={15} fill={C.haze}>
+      <Label x={left} y={y} size={labelSize} fill={C.haze}>
         {label}
       </Label>
       <Label
@@ -161,11 +165,18 @@ function Detail({
   );
 }
 
-function SaveButton({ x, y, width }: { x: number; y: number; width: number }) {
+interface SaveButtonProps {
+  x: number;
+  y: number;
+  width: number;
+  size?: number;
+}
+
+function SaveButton({ x, y, width, size = 16 }: SaveButtonProps) {
   const label = {
     x: x + width / 2,
     y: y + 31,
-    size: 16,
+    size,
     weight: 700,
     anchor: "middle",
   } as const;
@@ -255,9 +266,9 @@ function Full() {
 }
 
 function Compact() {
-  const sides = { left: 24, right: 376 };
+  const sides = { left: 24, right: 376, labelSize: 18, valueSize: 18 };
   return (
-    <Frame width={400} height={654} background={C.white}>
+    <Frame width={400} height={670} background={C.white}>
       <Label x={24} y={46} size={26} weight={700}>
         December
       </Label>
@@ -268,24 +279,25 @@ function Compact() {
         rowHeight={58}
         firstDay={6}
         lastDay={26}
+        weekdaySize={18}
       />
 
-      <rect y={274} width={400} height={380} fill={C.ink} />
+      <rect y={274} width={400} height={396} fill={C.ink} />
       <Anim name="rise" at={1200}>
         <Label x={24} y={314} size={22} weight={700} fill={C.paper}>
           New booking
         </Label>
-        <Label x={24} y={339} size={15} fill={C.haze}>
+        <Label x={24} y={341} size={18} fill={C.haze}>
           Saturday, December 19
         </Label>
       </Anim>
       {DETAILS.map((detail, index) => (
-        <Detail key={detail.label} {...sides} {...detail} y={376 + index * 30} />
+        <Detail key={detail.label} {...sides} {...detail} y={380 + index * 32} />
       ))}
-      <path d="M24 454H376" stroke={C.darkLine} />
+      <path d="M24 464H376" stroke={C.darkLine} />
       <Detail
         {...sides}
-        y={488}
+        y={500}
         label="Total"
         value="₱54,000"
         valueSize={24}
@@ -293,20 +305,20 @@ function Compact() {
       />
       <Detail
         {...sides}
-        y={522}
+        y={536}
         label="Down payment"
         value="₱15,000"
         at={3000}
       />
       <Detail
         {...sides}
-        y={552}
+        y={568}
         label="Balance"
         value="₱39,000"
         valueColor={C.sun}
         at={3300}
       />
-      <SaveButton x={24} y={578} width={352} />
+      <SaveButton x={24} y={596} width={352} size={18} />
     </Frame>
   );
 }
@@ -314,7 +326,7 @@ function Compact() {
 export default function EventBooking() {
   return (
     <div className="outline outline-navy/15">
-      <Scene full={<Full />} compact={<Compact />} />
+      <Scene full={<Full />} compact={<Compact />} isCompactUntilWide />
     </div>
   );
 }

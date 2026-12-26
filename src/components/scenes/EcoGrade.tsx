@@ -8,6 +8,7 @@ const ITEMS = [
     level: 10,
     box: { x: 86, y: 152, width: 92, height: 224 },
     labelWidth: 99,
+    compactLabelWidth: 111,
   },
   {
     name: "Tin-Steel Can",
@@ -16,6 +17,7 @@ const ITEMS = [
     level: 56,
     box: { x: 236, y: 230, width: 84, height: 152 },
     labelWidth: 122,
+    compactLabelWidth: 137,
   },
   {
     name: "LDPE",
@@ -24,6 +26,7 @@ const ITEMS = [
     level: 76,
     box: { x: 400, y: 270, width: 112, height: 112 },
     labelWidth: 53,
+    compactLabelWidth: 58,
   },
 ];
 
@@ -87,18 +90,18 @@ function Belt() {
   );
 }
 
-function Detections() {
-  return ITEMS.map(({ name, box, labelWidth }, index) => (
+function Detections({ isCompact = false }: { isCompact?: boolean }) {
+  return ITEMS.map(({ name, box, labelWidth, compactLabelWidth }, index) => (
     <Anim key={name} name="snap" at={detectedAt(index)}>
       <rect {...box} fill="none" stroke={C.white} strokeWidth={3.5} />
       <rect
         x={box.x - 1.7}
         y={box.y - 28}
-        width={labelWidth}
+        width={isCompact ? compactLabelWidth : labelWidth}
         height={28}
         fill={C.white}
       />
-      <Label x={box.x + 9} y={box.y - 9} size={14} weight={700}>
+      <Label x={box.x + 9} y={box.y - 9} size={isCompact ? 16 : 14} weight={700}>
         {name}
       </Label>
     </Anim>
@@ -160,31 +163,31 @@ function Full() {
 
 function Compact() {
   return (
-    <Frame width={460} height={612} background={C.azure}>
+    <Frame width={460} height={630} background={C.azure}>
       <g transform="translate(-70 -90)">
         <Belt />
       </g>
-      <rect y={390} width={460} height={222} fill={C.ink} />
+      <rect y={390} width={460} height={240} fill={C.ink} />
       <g transform="translate(-70 -90)">
-        <Detections />
+        <Detections isCompact />
       </g>
       {ITEMS.map(({ name, grade, color, level }, index) => {
-        const y = 390 + index * 74;
+        const y = 390 + index * 80;
         const at = detectedAt(index);
         return (
           <g key={name}>
             {index > 0 && <path d={`M24 ${y}H436`} stroke={C.darkLine} />}
             <Anim name="rise" at={at + 300}>
-              <Label x={24} y={y + 32} size={18} weight={700} fill={C.paper}>
+              <Label x={24} y={y + 33} size={20} weight={700} fill={C.paper}>
                 {name}
               </Label>
-              <Label x={24} y={y + 55} size={15} fill={C.haze}>
+              <Label x={24} y={y + 59} size={18} fill={C.haze}>
                 Contamination
               </Label>
             </Anim>
             <rect
-              x={138}
-              y={y + 45}
+              x={160}
+              y={y + 48}
               width={129}
               height={10}
               rx={2}
@@ -192,8 +195,8 @@ function Compact() {
             />
             <Anim name="grow" at={at + 450}>
               <rect
-                x={138}
-                y={y + 45}
+                x={160}
+                y={y + 48}
                 width={level * 1.5}
                 height={10}
                 rx={2}
@@ -203,10 +206,10 @@ function Compact() {
             <Anim name="pop" at={at + 850}>
               <Pill
                 x={316}
-                y={y + 20}
+                y={y + 21}
                 width={120}
-                height={36}
-                size={16}
+                height={38}
+                size={18}
                 fill={color}
               >
                 {grade}

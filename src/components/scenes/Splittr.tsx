@@ -150,7 +150,14 @@ function Compact() {
               </Label>
             </Anim>
             <Anim name="pop" at={paidAt(index)}>
-              <Pill x={x - 32} y={566} width={64} height={30} fill={C.green}>
+              <Pill
+                x={x - 32}
+                y={566}
+                width={64}
+                height={30}
+                size={16}
+                fill={C.green}
+              >
                 Paid
               </Pill>
             </Anim>

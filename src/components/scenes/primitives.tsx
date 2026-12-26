@@ -28,16 +28,35 @@ interface SceneProps {
   full: ReactNode;
   /** Redrawn for narrow spaces so the text stays readable. */
   compact?: ReactNode;
+  /** Keeps the compact version on every single-column screen, for drawings whose
+   *  full version is too detailed for a tablet. */
+  isCompactUntilWide?: boolean;
 }
 
 /** Picks the drawing that suits the space it is given. Hidden from screen
  *  readers, because the project's title and text already explain it. */
-export function Scene({ full, compact }: SceneProps) {
+export function Scene({ full, compact, isCompactUntilWide }: SceneProps) {
   if (!compact) return <div aria-hidden="true">{full}</div>;
   return (
     <div aria-hidden="true" className="@container">
-      <div className="@min-[33.75rem]:hidden">{compact}</div>
-      <div className="hidden @min-[33.75rem]:block">{full}</div>
+      <div
+        className={
+          isCompactUntilWide
+            ? "wide:@min-[33.75rem]:hidden"
+            : "@min-[33.75rem]:hidden"
+        }
+      >
+        {compact}
+      </div>
+      <div
+        className={
+          isCompactUntilWide
+            ? "hidden wide:@min-[33.75rem]:block"
+            : "hidden @min-[33.75rem]:block"
+        }
+      >
+        {full}
+      </div>
     </div>
   );
 }

@@ -64,13 +64,14 @@ interface SaveButtonProps {
   x: number;
   y: number;
   width: number;
+  size?: number;
 }
 
-function SaveButton({ x, y, width }: SaveButtonProps) {
+function SaveButton({ x, y, width, size = 16 }: SaveButtonProps) {
   const label = {
     x: x + width / 2,
     y: y + 30,
-    size: 16,
+    size,
     weight: 700,
     fill: C.white,
     anchor: "middle",
@@ -268,13 +269,13 @@ function Compact() {
         return (
           <g key={name}>
             <Anim name="rise" at={addedAt(index)}>
-              <Label x={34} y={y} size={16} weight={600}>
+              <Label x={34} y={y} size={17} weight={600}>
                 {name}
               </Label>
-              <Label x={208} y={y} size={15} fill={C.slate}>
+              <Label x={208} y={y} size={17} fill={C.slate}>
                 {quantity} pcs
               </Label>
-              <Label x={366} y={y} size={16} weight={600} anchor="end">
+              <Label x={366} y={y} size={17} weight={600} anchor="end">
                 {price}
               </Label>
             </Anim>
@@ -282,7 +283,7 @@ function Compact() {
           </g>
         );
       })}
-      <Label x={34} y={206} size={16} fill={C.slate}>
+      <Label x={34} y={206} size={17} fill={C.slate}>
         Total
       </Label>
       <Anim name="rise" at={2650}>
@@ -290,7 +291,7 @@ function Compact() {
           ₱2,520
         </Label>
       </Anim>
-      <SaveButton x={34} y={226} width={332} />
+      <SaveButton x={34} y={226} width={332} size={17} />
 
       <Label x={20} y={332} size={21} weight={700}>
         Stock
@@ -299,13 +300,13 @@ function Compact() {
         const y = 366 + index * 54;
         return (
           <g key={item.name}>
-            <Label x={20} y={y} size={16} weight={600}>
+            <Label x={20} y={y} size={17} weight={600}>
               {item.name}
             </Label>
             <Swap
               x={380}
               y={y}
-              size={16}
+              size={17}
               weight={600}
               anchor="end"
               before={item.before}
@@ -323,10 +324,10 @@ function Compact() {
               <Anim name="pop" at={4900}>
                 <Pill
                   x={136}
-                  y={y - 18}
-                  width={136}
-                  height={25}
-                  size={14}
+                  y={y - 21}
+                  width={148}
+                  height={28}
+                  size={17}
                   fill={C.sun}
                 >
                   Time to reorder
@@ -337,7 +338,7 @@ function Compact() {
         );
       })}
       <path d="M20 520H380" stroke={C.line} />
-      <Label x={20} y={556} size={16} fill={C.slate}>
+      <Label x={20} y={556} size={17} fill={C.slate}>
         Sales today
       </Label>
       <Swap
@@ -355,5 +356,5 @@ function Compact() {
 }
 
 export default function Inventory() {
-  return <Scene full={<Full />} compact={<Compact />} />;
+  return <Scene full={<Full />} compact={<Compact />} isCompactUntilWide />;
 }

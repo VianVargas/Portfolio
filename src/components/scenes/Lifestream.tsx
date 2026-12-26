@@ -13,7 +13,7 @@ const DONORS = [
 const DROP =
   "M130 118C170 178 206 222 206 272A76 76 0 0 1 54 272C54 222 90 178 130 118Z";
 
-function BloodDrop() {
+function BloodDrop({ labelSize }: { labelSize: number }) {
   const clipId = useId();
   return (
     <>
@@ -36,7 +36,7 @@ function BloodDrop() {
       >
         {NEEDED}
       </Label>
-      <Label x={130} y={392} size={15} fill={C.slate} anchor="middle">
+      <Label x={130} y={392} size={labelSize} fill={C.slate} anchor="middle">
         Blood type needed
       </Label>
     </>
@@ -48,9 +48,10 @@ interface TypeGridProps {
   y: number;
   columns: number;
   width: number;
+  size: number;
 }
 
-function TypeGrid({ x, y, columns, width }: TypeGridProps) {
+function TypeGrid({ x, y, columns, width, size }: TypeGridProps) {
   return TYPES.map((type, index) => {
     const left = x + (index % columns) * (width + 12);
     const top = y + Math.floor(index / columns) * 52;
@@ -67,7 +68,7 @@ function TypeGrid({ x, y, columns, width }: TypeGridProps) {
         <Label
           x={left + width / 2}
           y={top + 26}
-          size={16}
+          size={size}
           weight={600}
           anchor="middle"
         >
@@ -80,7 +81,7 @@ function TypeGrid({ x, y, columns, width }: TypeGridProps) {
               y={top}
               width={width}
               height={40}
-              size={16}
+              size={size}
               fill={C.ink}
               color={C.paper}
             >
@@ -99,9 +100,21 @@ interface DonorsProps {
   right: number;
   typeX: number;
   pitch: number;
+  statusSize: number;
+  matchSize: number;
+  initialSize: number;
 }
 
-function Donors({ x, y, right, typeX, pitch }: DonorsProps) {
+function Donors({
+  x,
+  y,
+  right,
+  typeX,
+  pitch,
+  statusSize,
+  matchSize,
+  initialSize,
+}: DonorsProps) {
   return DONORS.map(({ initial, name, status }, index) => {
     const top = y + index * pitch;
     return (
@@ -112,7 +125,7 @@ function Donors({ x, y, right, typeX, pitch }: DonorsProps) {
           <Label
             x={x + 26}
             y={top + 47}
-            size={16}
+            size={initialSize}
             weight={700}
             anchor="middle"
           >
@@ -121,7 +134,7 @@ function Donors({ x, y, right, typeX, pitch }: DonorsProps) {
           <Label x={x + 62} y={top + 36} size={17} weight={600}>
             {name}
           </Label>
-          <Label x={x + 62} y={top + 58} size={14} fill={C.slate}>
+          <Label x={x + 62} y={top + 58} size={statusSize} fill={C.slate}>
             {status}
           </Label>
           <Label x={typeX} y={top + 47} size={18} weight={700} fill={C.red}>
@@ -135,6 +148,7 @@ function Donors({ x, y, right, typeX, pitch }: DonorsProps) {
               y={top + 22}
               width={120}
               height={38}
+              size={matchSize}
               fill={C.royal}
               color={C.white}
             >
@@ -153,9 +167,18 @@ function Full() {
       <Label x={36} y={54} size={24} weight={700}>
         Find a donor
       </Label>
-      <BloodDrop />
-      <TypeGrid x={276} y={92} columns={4} width={112} />
-      <Donors x={276} y={226} right={760} typeX={560} pitch={82} />
+      <BloodDrop labelSize={15} />
+      <TypeGrid x={276} y={92} columns={4} width={112} size={16} />
+      <Donors
+        x={276}
+        y={226}
+        right={760}
+        typeX={560}
+        pitch={82}
+        statusSize={14}
+        matchSize={15}
+        initialSize={16}
+      />
     </Frame>
   );
 }
@@ -167,10 +190,19 @@ function Compact() {
         Find a donor
       </Label>
       <g transform="translate(-30 -42)">
-        <BloodDrop />
+        <BloodDrop labelSize={17} />
       </g>
-      <TypeGrid x={212} y={102} columns={2} width={78} />
-      <Donors x={16} y={374} right={384} typeX={212} pitch={80} />
+      <TypeGrid x={212} y={102} columns={2} width={78} size={17} />
+      <Donors
+        x={16}
+        y={374}
+        right={384}
+        typeX={212}
+        pitch={80}
+        statusSize={17}
+        matchSize={17}
+        initialSize={17}
+      />
     </Frame>
   );
 }
