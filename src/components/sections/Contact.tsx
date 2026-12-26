@@ -1,10 +1,7 @@
 import { Mail } from "lucide-react";
 import type { ReactNode } from "react";
-import Button from "@/components/ui/Button";
+import ContactForm from "@/components/sections/ContactForm";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/SocialIcons";
-
-const field =
-  "mt-1 block w-full border-b-2 border-ink bg-transparent pt-2.5 pb-3 font-normal placeholder:text-ink/80 focus-visible:bg-paper/40";
 
 interface ContactLinkProps {
   href: string;
@@ -49,46 +46,7 @@ export default function Contact({ line, email, github, linkedin }: Props) {
         >
           Get in touch
         </h2>
-        {/* Sending is added with the form states. Until then the button is a
-            plain one, so nothing typed here can end up in the URL. */}
-        <form className="space-y-6.5 font-bold">
-          <div className="grid gap-x-8 gap-y-6.5 sm:grid-cols-2 wide:grid-cols-1 lg:grid-cols-2">
-            <label>
-              Name
-              <input
-                name="name"
-                autoComplete="name"
-                placeholder="Your name"
-                required
-                className={field}
-              />
-            </label>
-            <label>
-              Email
-              <input
-                name="email"
-                type="email"
-                autoComplete="email"
-                placeholder="your.email@example.com"
-                required
-                className={field}
-              />
-            </label>
-          </div>
-          <label className="block">
-            Message
-            <textarea
-              name="message"
-              placeholder="Your message..."
-              required
-              className={`${field} h-32.5 resize-y`}
-            />
-          </label>
-          <Button variant="ink" className="mt-3.5">
-            <Mail aria-hidden="true" size={20} strokeWidth={1.7} />
-            Send message
-          </Button>
-        </form>
+        <ContactForm email={email} />
       </div>
 
       <div className="wide:pt-2">
