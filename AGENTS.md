@@ -32,9 +32,8 @@ The colours, type, layout and "don't use" list are in `SPEC.md`.
 
 ## Current State
 
-Phases 1 (setup), 2 (foundation), 3 (static page) and 4 (animations) are done. Still to come:
+Phases 1 (setup), 2 (foundation), 3 (static page), 4 (animations) and 5 (contact form and résumé) are done. Still to come:
 
-- Sending the contact form (Phase 5). Its button does nothing yet.
 - Removing the old code, then checking the quality bar (Phase 6).
 
 How the drawings work:
@@ -57,7 +56,7 @@ After each phase:
 2. Look at the page in a browser at 390px and 1440px.
 3. Make small commits with clear messages.
 
-Don't submit the contact form to the live service without asking.
+Don't submit the contact form to the live service without asking. To test it, intercept requests to `api.web3forms.com`.
 
 ## Trust
 

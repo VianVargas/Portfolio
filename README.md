@@ -2,7 +2,7 @@
 
 My portfolio as a software engineer: projects, experience, certifications and a contact form.
 
-A redesign is in progress on the `redesign` branch. The page and its animations are built; the contact form is next.
+A redesign is in progress on the `redesign` branch. The new page is built; removing the old code and final checks are next.
 
 ## Tech Stack
 
@@ -33,6 +33,8 @@ The contact form needs a Web3Forms access key in `.env.local`:
 ```bash
 NEXT_PUBLIC_WEB3FORM_KEY=your-access-key
 ```
+
+Set the same variable in Vercel. It is read at build time, so redeploy after changing it.
 
 ## Project Structure
 
