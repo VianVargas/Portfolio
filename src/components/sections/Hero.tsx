@@ -74,10 +74,10 @@ export default function Hero({ site }: Props) {
       <div className="relative mx-auto mt-[calc(1.75rem-min(12%,3.15rem))] max-w-105 wide:absolute wide:right-gutter wide:bottom-0 wide:mt-0 wide:w-[37.5vw] wide:max-w-135">
         <div className="absolute inset-x-0 bottom-0 h-[76.4%] bg-sky" />
         <Image
-          src="/assets/myprofile.webp"
+          src="/assets/profile-photo.webp"
           alt={site.name}
-          width={650}
-          height={977}
+          width={1072}
+          height={1611}
           preload
           sizes="(min-width: 90rem) 540px, (min-width: 56.25rem) 37.5vw, (min-width: 30rem) 420px, 90vw"
           className="relative h-auto w-full"
