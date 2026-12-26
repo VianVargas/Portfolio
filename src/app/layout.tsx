@@ -16,10 +16,14 @@ const anybody = Anybody({
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
+  const title = `${site.name}, ${site.role}`;
+  const description = site.intro;
+  // The icons and the Open Graph image are picked up from files in this folder.
   return {
-    title: `${site.name}, ${site.role}`,
-    description: site.intro,
-    icons: { icon: "/assets/favicon-logo.webp" },
+    title,
+    description,
+    openGraph: { title, description, type: "website", siteName: site.name },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
