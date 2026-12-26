@@ -28,7 +28,7 @@ The colours, type, layout and "don't use" list are in `SPEC.md`.
 
 How the drawings work:
 
-- Each file in `src/components/scenes/` has a full version and a compact one. `Scene` picks by the width of its container, not the screen.
+- Each file in `src/components/scenes/` has a full version and a compact one. `Scene` picks by the width of its container, not the screen. `isCompactUntilWide` keeps the compact one on every screen below 900px, for drawings whose full text is too small on a tablet.
 - `ScenePlayer` holds a drawing on its first frame, plays it once in view, and replays it on request. Without it, the CSS shows the finished frame.
 - `Anim` marks a moving part. It sets a class such as `anim-rise` plus `--delay`, `--duration` and `--from`; the motion is in `globals.css`.
 - `src/components/scenes/index.ts` matches drawings to projects by `id` and sets their placement.

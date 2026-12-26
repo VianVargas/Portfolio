@@ -30,6 +30,7 @@ Bold, flat and blue. Big wide type, full-width colour blocks, and the folded-arr
 | `mist` | `#c9dcf0` | Lifestream block |
 | `paper` | `#f4f8fc` | Light sections, text on dark |
 | `navy` | `#173f73` | Architectural and Splittr text blocks |
+| `dusk` | `#224e81` | UnderwaterXplorers text block on small screens, matching the ocean at night |
 | `azure` | `#3d8fdd` | Drawing backgrounds |
 | `sun` | `#ffd166` | Small accent, focus ring, text selection |
 
@@ -99,9 +100,10 @@ Inventory System, Leave Management System, Architectural Website and Event Booki
 ## Responsive Layout
 
 - Below about 900px everything is one column, and each project shows its text before its drawing.
-- The name fits at 360px wide without breaking inside a word.
-- Text inside the drawings stays readable on a phone.
-- The nav becomes a menu button that works with a keyboard and closes with Escape.
+- On phones the name nearly fills the row, and it fits at 360px without breaking inside a word.
+- The hero's two buttons share a row on phones. Below 900px the second reads "Résumé".
+- Text inside the drawings is at least 14px as displayed at 360px (12px for EcoGrade's detection labels) and 13px at 768px.
+- The nav becomes a full-screen menu. It keeps focus inside, stops the page scrolling, and closes with Escape, on choosing a link, or at 900px and wider.
 - No sideways scrolling at 360, 390, 768, 1024, 1440 or 1920px.
 
 ## Quality Bar
