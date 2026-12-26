@@ -119,31 +119,42 @@ function SceneBlock({ project, visual }: BlockProps) {
           <Copy project={project} />
         </div>
       </div>
-      {/* On small screens the drawing is cropped around its subject. */}
-      <div className="relative h-100 overflow-hidden sm:h-130 wide:h-auto">
-        <div className="absolute left-1/2 aspect-[1440/700] h-full -translate-x-[66%] wide:static wide:h-auto wide:translate-x-0">
-          {visual}
-        </div>
-      </div>
+      {visual}
     </article>
+  );
+}
+
+/** On small screens a scene is cropped around its subject. */
+function CroppedScene({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <ScenePlayer
+      title={title}
+      className="h-100 overflow-hidden sm:h-130 wide:h-auto"
+    >
+      <div className="absolute left-1/2 aspect-[1440/700] h-full -translate-x-[66%] wide:static wide:h-auto wide:translate-x-0">
+        {children}
+      </div>
+    </ScenePlayer>
   );
 }
 
 function getVisual({ id, title, image, layout }: Project) {
   const entry = DRAWINGS[id];
   if (entry) {
-    const { Drawing, frame, side, columns, isAnimated } = entry;
+    const { Drawing, frame, side, columns } = entry;
     return {
       side,
       columns,
       visual: (
         <div className={frame}>
-          {isAnimated ? (
+          {layout === "scene" ? (
+            <CroppedScene title={title}>
+              <Drawing />
+            </CroppedScene>
+          ) : (
             <ScenePlayer title={title}>
               <Drawing />
             </ScenePlayer>
-          ) : (
-            <Drawing />
           )}
         </div>
       ),
@@ -178,7 +189,7 @@ function ProjectBlock({ project }: { project: Project }) {
       />
     );
   }
-  if (project.layout === "scene" && visual) {
+  if (project.layout === "scene" && DRAWINGS[project.id]) {
     return <SceneBlock project={project} visual={visual} />;
   }
   return (

@@ -26,7 +26,7 @@ function Receipt() {
         <Label x={88} y={104} size={20} weight={700}>
           Dinner receipt
         </Label>
-        <path d="M88 124H302" stroke={C.line} />
+        <path d="M88 124H302M88 268H302" stroke={C.line} />
       </Anim>
       {LINES.map(({ name, price }, index) => (
         <Anim key={name} name="rise" at={700 + index * 250}>
@@ -38,7 +38,6 @@ function Receipt() {
           </Label>
         </Anim>
       ))}
-      <path d="M88 268H302" stroke={C.line} />
       <Anim name="rise" at={1500}>
         <Label x={88} y={308} size={16} fill={C.slate}>
           Total

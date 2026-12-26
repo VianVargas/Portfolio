@@ -1,10 +1,13 @@
 import { Download, Mail } from "lucide-react";
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import Button from "@/components/ui/Button";
 import { LOGO_PLANES, LOGO_VIEW_BOX } from "@/components/ui/Logo";
 import type { Site } from "@/types/content";
 
 const PLANE_COLORS = ["#3f82cc", "#163f73", "#3f82cc", "#184680"];
+
+type PlaneStyle = CSSProperties & Record<"--delay", string>;
 
 interface Props {
   site: Site;
@@ -18,9 +21,18 @@ export default function Hero({ site }: Props) {
         aria-hidden="true"
         className="absolute top-24 left-[-15%] -z-10 w-[190%] max-w-none wide:top-[-10.4vw] wide:left-[22.9%] wide:w-[86.1%]"
       >
-        {LOGO_PLANES.map((d, index) => (
-          <path key={d} d={d} fill={PLANE_COLORS[index]} />
-        ))}
+        {LOGO_PLANES.map((d, index) => {
+          const style: PlaneStyle = { "--delay": `${index * 100}ms` };
+          return (
+            <path
+              key={d}
+              d={d}
+              fill={PLANE_COLORS[index]}
+              className="hero-plane"
+              style={style}
+            />
+          );
+        })}
       </svg>
 
       <h1 className="display text-name wide:-ml-1.5">

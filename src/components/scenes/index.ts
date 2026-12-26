@@ -17,14 +17,12 @@ interface ProjectDrawing {
   frame?: string;
   /** Column widths for a full-width project, if not the usual ones. */
   columns?: string;
-  /** Temporary: turns on ScenePlayer while the drawings are animated in turn. */
-  isAnimated?: boolean;
 }
 
 /** Drawings by project `id`. A project that isn't listed still works: it shows
  *  its image, or just its text on the block colour. */
 export const DRAWINGS: Partial<Record<string, ProjectDrawing>> = {
-  ecograde: { Drawing: EcoGrade, side: "right", isAnimated: true },
+  ecograde: { Drawing: EcoGrade, side: "right" },
   splittr: { Drawing: Splittr, side: "top" },
   lifestream: {
     Drawing: Lifestream,
