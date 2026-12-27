@@ -1,210 +1,61 @@
-"use client";
-
-import { useState, useEffect } from "react";
-import Image from "next/image";
-import { MotionConfig, useReducedMotion } from "motion/react";
-import type {
-  ThemeMode,
-  WorkspaceTab,
-  ProjectItem,
-  CertificationItem,
-} from "@/types";
-import LiquidBackground from "@/components/ui/LiquidBackground";
-import LinuxTopBar from "@/components/layout/LinuxTopBar";
-import Hero from "@/components/sections/Hero";
-import Experience from "@/components/sections/Experience";
-import TechStack from "@/components/sections/TechStack";
-import Projects from "@/components/sections/Projects";
-import Certifications from "@/components/sections/Certifications";
+import Footer from "@/components/layout/Footer";
+import Nav from "@/components/layout/Nav";
 import Contact from "@/components/sections/Contact";
-import CommandPalette from "@/components/ui/CommandPalette";
-import ResumeModal from "@/components/ui/ResumeModal";
-import ProjectModal from "@/components/ui/ProjectModal";
-import CertificationModal from "@/components/ui/CertificationModal";
-import DesktopWindowMode from "@/components/ui/DesktopWindowMode";
-import { PERSONAL_INFO } from "@/config/site";
+import Credentials from "@/components/sections/Credentials";
+import Experience from "@/components/sections/Experience";
+import Hero from "@/components/sections/Hero";
+import Intro from "@/components/sections/Intro";
+import Projects from "@/components/sections/Projects";
+import {
+  getCertifications,
+  getExperience,
+  getProjects,
+  getSite,
+  getTechStack,
+} from "@/lib/content";
 
-export default function Home() {
-  const [themeMode, setThemeMode] = useState<ThemeMode>("dark");
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>("about");
-  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
-  const [isDesktopMode, setIsDesktopMode] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
-    null,
-  );
-  const [selectedCert, setSelectedCert] = useState<CertificationItem | null>(
-    null,
-  );
-  const prefersReducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    const stored = localStorage.getItem("theme");
-    if (stored === "light" || stored === "dark") {
-      setThemeMode(stored);
-    } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
-      setThemeMode("light");
-    }
-  }, []);
-
-  useEffect(() => {
-    if (themeMode === "light") {
-      document.body.classList.add("light-mode");
-    } else {
-      document.body.classList.remove("light-mode");
-    }
-    localStorage.setItem("theme", themeMode);
-  }, [themeMode]);
-
-  const handleTabChange = (tab: WorkspaceTab) => {
-    setActiveTab(tab);
-    if (!isDesktopMode) {
-      const el = document.getElementById(tab);
-      if (el) {
-        el.scrollIntoView({
-          behavior: prefersReducedMotion ? "auto" : "smooth",
-        });
-      }
-    }
-  };
-
-  const isLight = themeMode === "light";
+export default async function Home() {
+  const [site, projects, experience, certifications, techStack] =
+    await Promise.all([
+      getSite(),
+      getProjects(),
+      getExperience(),
+      getCertifications(),
+      getTechStack(),
+    ]);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div
-        className={`min-h-screen font-sans relative selection:bg-blue-500/30 selection:text-blue-200 ${
-          isLight ? "text-slate-800" : "text-slate-200"
-        }`}
+    <>
+      <a
+        href="#main"
+        className="sr-only z-30 bg-sky font-bold text-ink focus:not-sr-only focus:absolute focus:top-5 focus:left-5 focus:px-6 focus:py-3"
       >
-        {/* Liquid Glass Background */}
-        <LiquidBackground themeMode={themeMode} />
+        Skip to content
+      </a>
 
-        {/* Linux Top Bar / Panel */}
-        <LinuxTopBar
-          activeTab={activeTab}
-          setActiveTab={handleTabChange}
-          themeMode={themeMode}
-          setThemeMode={setThemeMode}
-          onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
-          onOpenResume={() => setIsResumeOpen(true)}
-          isDesktopMode={isDesktopMode}
-          setIsDesktopMode={setIsDesktopMode}
+      <header>
+        <Nav links={site.nav} github={site.github} linkedin={site.linkedin} />
+      </header>
+
+      <main
+        id="main"
+        tabIndex={-1}
+        className="focus-visible:shadow-none focus-visible:outline-none"
+      >
+        <Hero site={site} />
+        <Intro text={site.intro} />
+        <Projects projects={projects} />
+        <Experience entries={experience} />
+        <Credentials certifications={certifications} techStack={techStack} />
+        <Contact
+          line={site.contactLine}
+          email={site.email}
+          github={site.github}
+          linkedin={site.linkedin}
         />
+      </main>
 
-        {/* Main View Mode Switch */}
-        {isDesktopMode ? (
-          <DesktopWindowMode
-            themeMode={themeMode}
-            onOpenResume={() => setIsResumeOpen(true)}
-            onOpenContact={() => handleTabChange("contact")}
-            onSelectProject={setSelectedProject}
-            onSelectCert={setSelectedCert}
-          />
-        ) : (
-          /* Scroll Mode */
-          <main className="relative z-10 space-y-12 pb-24">
-            <Hero
-              themeMode={themeMode}
-              onOpenContact={() => handleTabChange("contact")}
-            />
-
-            <Projects
-              themeMode={themeMode}
-              onSelectProject={setSelectedProject}
-            />
-
-            <Experience themeMode={themeMode} />
-
-            <TechStack themeMode={themeMode} />
-
-            <Certifications
-              themeMode={themeMode}
-              onSelectCert={setSelectedCert}
-            />
-
-            <Contact themeMode={themeMode} />
-          </main>
-        )}
-
-        {/* Minimalist Linux Footer */}
-        <footer
-          className={`relative z-10 py-8 px-4 border-t text-center font-mono text-xs ${
-            isLight
-              ? "bg-slate-100/90 border-blue-200 text-slate-600"
-              : "bg-black/40 border-white/10 text-slate-500"
-          }`}
-        >
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <Image
-                src={
-                  isLight
-                    ? "/assets/mylogo-dark.webp"
-                    : "/assets/mylogo-light.webp"
-                }
-                alt="Logo"
-                width={20}
-                height={20}
-                unoptimized
-                className="h-4 w-auto"
-              />
-              <span>
-                &copy; {new Date().getFullYear()} {PERSONAL_INFO.name}. All
-                rights reserved.
-              </span>
-            </div>
-
-            <div className="flex items-center gap-4 text-slate-400">
-              <a
-                href={PERSONAL_INFO.github}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-blue-500 transition-colors"
-              >
-                GitHub
-              </a>
-              <a
-                href={PERSONAL_INFO.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-blue-500 transition-colors"
-              >
-                LinkedIn
-              </a>
-            </div>
-          </div>
-        </footer>
-
-        {/* Command Palette Overlay */}
-        <CommandPalette
-          isOpen={isCommandPaletteOpen}
-          onClose={() => setIsCommandPaletteOpen(false)}
-          setActiveTab={handleTabChange}
-          onOpenResume={() => setIsResumeOpen(true)}
-          onOpenContact={() => handleTabChange("contact")}
-          themeMode={themeMode}
-          setThemeMode={setThemeMode}
-        />
-
-        {/* Formatted Resume Modal */}
-        <ResumeModal
-          isOpen={isResumeOpen}
-          onClose={() => setIsResumeOpen(false)}
-        />
-
-        {/* Project Detail Modal */}
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
-
-        {/* Certification Detail Modal */}
-        <CertificationModal
-          cert={selectedCert}
-          onClose={() => setSelectedCert(null)}
-        />
-      </div>
-    </MotionConfig>
+      <Footer name={site.name} />
+    </>
   );
 }

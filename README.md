@@ -1,49 +1,58 @@
 # Personal Portfolio
 
-Production-ready static website for my personal portfolio, showcasing professional software engineering experience and major projects.
+My portfolio as a software engineer: projects, experience, certifications and a contact form.
 
 ## Tech Stack
 
-- **Framework:** Next.js (App Router, Static Export)
-- **Styling:** Tailwind CSS + clsx / tailwind-merge
-- **Animations:** motion (Framer Motion)
-- **Icons:** lucide-react
-- **Typography:** Inter + JetBrains Mono (next/font/google)
-- **Package Manager:** pnpm
-- **Deployment:** Vercel
-
-## Requirements
-
-See `SPEC.md` and `AGENTS.md` for project scope and development standards.
+- Next.js 16 (App Router) and React 19
+- TypeScript
+- Tailwind CSS 4
+- lucide-react
+- Web3Forms for the contact form
+- pnpm
+- Vercel
 
 ## Getting Started
+
+Requires Node.js 20.9 or later and pnpm.
 
 ```bash
 pnpm install
 pnpm dev       # development server
-pnpm build     # static export to out/
-pnpm lint      # lint check
+pnpm build     # production build
+pnpm start     # serve the production build
+pnpm lint      # ESLint
 ```
+
+The contact form needs a Web3Forms access key in `.env.local`:
+
+```bash
+NEXT_PUBLIC_WEB3FORM_KEY=your-access-key
+```
+
+Set the same variable in Vercel. It is read at build time, so redeploy after changing it.
 
 ## Project Structure
 
 ```text
 src/
-├── app/                # Next.js App Router pages & layout
-│   └── page.tsx        # Single-page scrolling portfolio (client component)
+├── app/            # Layout, page and global styles
 ├── components/
-│   ├── layout/         # LinuxTopBar (Liquid Glass navbar)
-│   ├── sections/       # Page sections (Hero, Experience, TechStack, Projects, Certifications, Contact)
-│   └── ui/             # Reusable UI (LiquidBackground, CommandPalette, DesktopWindowMode, ResumeModal)
-├── config/             # Site data (site, experience, tech-stack, projects, certifications)
-├── lib/                # Utilities (cn helper)
-└── types/              # TypeScript interfaces
+│   ├── layout/     # Nav, mobile menu and footer
+│   ├── scenes/     # Project drawings
+│   ├── sections/   # Page sections
+│   └── ui/         # Shared UI
+├── content/        # Site content as plain data
+├── lib/            # Content functions and utilities
+└── types/          # TypeScript types
 ```
 
-## Reference Draft
+To change text on the site, edit the files in `src/content/`. The page reads them through `src/lib/content.ts`.
 
-The `src-reference/` directory contains the original design draft (raw React app). It is excluded from TypeScript compilation and builds via `tsconfig.json`.
+The page is statically rendered at build time.
 
-## Contact Form
+## More
 
-The contact section uses Web3form for static-compatible form submissions. Configure your access key in `src/components/sections/Contact.tsx`.
+- `SPEC.md`: design, page structure and quality bar
+- `AGENTS.md`: development standards and how the drawings work
+- `REDESIGN_PROMPT.md`: the original redesign brief

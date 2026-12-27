@@ -1,46 +1,71 @@
 # Agent Instructions
 
-Read this file, `SPEC.md`, and `README.md` before any planning or coding. The repository structure is scaffolded and the project is in active development.
+Read this file, `SPEC.md` and `README.md` before planning or coding.
 
-## Primary Directives
+`SPEC.md` describes the design and the quality bar. `REDESIGN_PROMPT.md` is the original brief for the redesign, kept for background. If they conflict, follow the brief.
 
-- **Read `SPEC.md` first.** Scope is strictly focused on a production-ready, fully responsive single-page static portfolio. Ensure all code is compatible with static export (`output: 'export'`).
-- **Package manager is `pnpm`.** Do not use `npm`, `yarn`, or `bun`. Use `pnpm install` and `pnpm <script>`.
-- **Verify before assuming structure.** The project layout (`src/app/`, `src/components/`, `src/config/`) is present. If a file conflicts with these instructions, trust the executable source and update this file.
+## Ground Rules
 
-## Planned Repository Layout
+- Work on a branch. Never commit to `master`. Don't push or merge unless asked.
+- Use `pnpm` only. Don't use `npm`, `yarn` or `bun`.
+- Ask before adding a dependency.
+- Never print or commit `.env.local`.
+- **This repo is public and some projects are client work.** Never put client names, logos, real screenshots or real data in code, comments, commits, alt text or file names. Use the generic project names in `SPEC.md`.
+- Don't invent facts, numbers, testimonials or links.
 
-/src/app Next.js App Router pages, layout, and global styles
-/src/components UI components (sections/, ui/, layout/)
-/src/config Static site data, navigation, and text copy
-/src/lib Shared utility functions (e.g., cn helper)
-/src/types TypeScript interface and type definitions
-/src-reference Original design draft (raw React app, excluded from builds)
+## Code Standards
 
-Run scripts directly via `pnpm dev`, `pnpm build`, or `pnpm lint`. Verify scripts in `package.json` before execution.
+- **TypeScript:** strict mode. No `any`, no `@ts-ignore`.
+- **Next.js 16, App Router:** use Server Components by default. Only the animation player, contact form and mobile menu need `'use client'`.
+- **Rendering:** pages are statically rendered at build time. There is no static export (`output: 'export'`), because a CMS that needs a server may be added later. Don't install a CMS or database now.
+- **Styling:** Tailwind CSS 4 utilities with the `cn` helper. Use theme tokens by name, not raw hex. Keep custom CSS in `globals.css`.
+- **Animation:** plain CSS keyframes. Animate only `transform`, `opacity` and SVG `stroke-dashoffset`.
+- **Content:** kept as plain data, apart from components. Components never import content files; the page calls the functions in `src/lib/content.ts` and passes data down as props.
 
-## Frontend & Styling Standards
+The colours, type, layout and "don't use" list are in `SPEC.md`.
 
-- **TypeScript Only:** Strict mode enabled. No `any` or `@ts-ignore`.
-- **Next.js & Server Components:** Use Next.js App Router with React Server Components by default. Only add `'use client'` when state, event handlers, or browser APIs are strictly required.
-- **Animations:** Use `motion` (Framer Motion) for scroll-triggered and interactive animations across all sections.
-- **Tailwind CSS:** Use utility-first Tailwind CSS with `clsx` and `tailwind-merge` (`cn` helper). Avoid writing custom CSS files outside of `globals.css`. Implement the Liquid Glass Blue theme using `backdrop-blur`, semi-transparent borders, and blue accent glow effects.
-- **Data & UI Separation:** Keep text content, links, and card data inside configuration files in `src/config/` so copy can be updated without touching UI component logic.
+## How It Works
 
-## Static Export & Deployment Standards
+How the drawings work:
 
-- Always maintain compatibility with Next.js static HTML export (`output: 'export'` in `next.config.ts`).
-- Do NOT use dynamic server features like `headers()`, `cookies()`, or server-side API routes without static fallback strategies.
-- Use static-compatible strategies for the contact section (Web3form with mailto fallback).
-- The `src-reference/` directory is excluded from TypeScript compilation via `tsconfig.json`. Do not import from it.
+- Each file in `src/components/scenes/` has a full version and a compact one. `Scene` picks by the width of its container, not the screen. `isCompactUntilWide` keeps the compact one on every screen below 900px, for drawings whose full text is too small on a tablet.
+- `ScenePlayer` holds a drawing on its first frame, plays it once in view, and replays it on request. Without it, the CSS shows the finished frame.
+- `Anim` marks a moving part. It sets a class such as `anim-rise` plus `--delay`, `--duration` and `--from`; the motion is in `globals.css`.
+- `src/components/scenes/index.ts` matches drawings to projects by `id` and sets their placement.
+- A project with no drawing shows its `image`, or just its text on the block colour.
 
-## Execution Workflow
+The favicon, touch icon and link preview image are files in `src/app/`. The preview image is a picture of the hero, so remake it if the name, role or photo changes.
 
-1. Read `SPEC.md`, `README.md`, and this file.
-2. State a brief plan before writing large code blocks.
-3. Keep page files lean by delegating layout blocks to `src/components/sections/`.
-4. Verify by running `pnpm lint` and `pnpm build` to confirm static export builds without errors.
+When adding a `--text-*` size to `globals.css`, add its name to `src/lib/utils.ts` too, or `cn()` will treat it as a colour.
+
+## Checks
+
+After each change:
+
+1. Run `pnpm lint` and `pnpm build`. The build output should list `/` as static.
+2. Look at the page in a browser at 390px and 1440px.
+3. Make small commits with clear messages.
+
+Don't submit the contact form to the live service without asking. To test it, intercept requests to `api.web3forms.com`.
 
 ## Trust
 
-If this file conflicts with the actual repo config, scripts, or lockfiles, trust the executable source and update this file.
+If this file conflicts with the actual config, scripts or lockfile, trust those and update this file.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

@@ -1,24 +1,31 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Albert_Sans, Anybody } from "next/font/google";
+import { getSite } from "@/lib/content";
 import "./globals.css";
 
-const inter = Inter({
+const albert = Albert_Sans({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-albert",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const anybody = Anybody({
   subsets: ["latin"],
-  variable: "--font-mono",
+  axes: ["wdth"],
+  variable: "--font-anybody",
 });
 
-export const metadata: Metadata = {
-  title: "Portfolio | Vian Andrei Vargas",
-  description: "Software Engineer — building reliable, high-quality solutions.",
-  icons: {
-    icon: "/assets/favicon-logo.webp",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  const title = `${site.name}, ${site.role}`;
+  const description = site.intro;
+  // The icons and the Open Graph image are picked up from files in this folder.
+  return {
+    title,
+    description,
+    openGraph: { title, description, type: "website", siteName: site.name },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
 
 export default function RootLayout({
   children,
@@ -26,8 +33,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="antialiased">{children}</body>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${albert.variable} ${anybody.variable}`}
+    >
+      <body>{children}</body>
     </html>
   );
 }
