@@ -10,7 +10,7 @@ export const site: Site = {
   email: "vianvargas43@gmail.com",
   github: "https://github.com/VianVargas",
   linkedin: "https://www.linkedin.com/in/vian-andrei-vargas-24642033b/",
-  resume: "/docs/Vargas_Resume.pdf",
+  resume: "/docs/Vargas-Resume.pdf",
   nav: [
     { label: "Projects", href: "#projects" },
     { label: "Experience", href: "#experience" },
